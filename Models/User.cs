@@ -1,0 +1,11 @@
+
+namespace FinanceManager.Models
+{
+    public class User
+    {
+        public int Id {get; set;}
+        public string Name {get; set;} = default;
+        public List<Category> categories {get; set;}
+        public List<Invoice> invoices {get; set;}
+    }
+}
