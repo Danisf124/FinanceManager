@@ -5,10 +5,26 @@ POST {{host}}/api/user
 Content-Type: application/json
 
 {
-    "id": 1,
+    "id": 0,
     "name": "Vasy"
 }
 
 ###
 GET {{host}}/api/user
 Accept: application/json
+
+###
+GET {{host}}/api/category
+Accept: application/json
+
+###
+POST {{host}}/api/category
+Content-Type: application/json
+
+{
+    "id": 1,
+    "user_id": 0,
+    "title": "invoice",
+    "spent_amount" : 0.0,
+    "category_limit_status": "NoLimit"
+}

@@ -21,7 +21,7 @@ namespace FinanceManager.Controllers
         {
             var users = _userService.GetUsers();
             if(users.Count == 0)
-                return Ok();
+                return Ok(users);
             return users;
         }
 
