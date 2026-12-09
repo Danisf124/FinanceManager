@@ -7,45 +7,36 @@ namespace FinanceManager.Services
     {
         private List<Invoice> _invoices = new List<Invoice>();
         private IUserRepository _users;
-        private int _nextId = 1;
         
         public InvoiceService(IUserRepository users)
         {
             _users = users;
         }
 
-        public bool CreateInvoice(string title, int userId, decimal totalMoney = 0.0m)
+        public List<Invoice> GetAllInvoices() => _invoices;
+
+        public Invoice GetInvoice(int invoiceId)
         {
-            if(string.IsNullOrWhiteSpace(title))
-                return false;
-            
-            var newInvoice = new Invoice
-            {
-                Id = _nextId++,
-                Title = title,
-                UserId = userId,
-                TotalMoney = totalMoney
-            };
-            _invoices.Add(newInvoice);
+            var invoice = _invoices.FirstOrDefault(i => i.Id == invoiceId);
+            if(invoice == null)
+                return null;
+            return invoice;
+        }
 
-            var user = _users.GetById(userId);
-            if(user == null)
+        public bool AddInvoice(Invoice invoice)
+        {
+            if(invoice == null)
                 return false;
-            
-            user.Invoices.Add(newInvoice);
-
+            _invoices.Add(invoice);
             return true;
         }
         public bool DeleteInvoice(int invoiceId)
         {
             var invoice = _invoices.FirstOrDefault(i => i.Id == invoiceId);
-            if(invoice != null)
-            {
-                _invoices.Remove(invoice);
-                return true;
-            }
-            else
+            if(invoice == null)
                 return false;
+            _invoices.Remove(invoice);
+            return true;
         }
     }
 }

@@ -1,9 +1,13 @@
 
+using FinanceManager.Models;
+
 namespace FinanceManager.Services
 {
     public interface IInvoiceService
     {
-        public bool CreateInvoice(string title, int userId, decimal totalMoney);
+        public List<Invoice> GetAllInvoices();
+        public Invoice GetInvoice(int invoiceId);
+        public bool AddInvoice(Invoice invoice);
         public bool DeleteInvoice(int invoiceId);
         
     }
