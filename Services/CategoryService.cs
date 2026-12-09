@@ -32,6 +32,13 @@ namespace FinanceManager.Services
             };
 
             _categories.Add(category);
+
+            var user = _userList.Users.FirstOrDefault(u => u.Id == userId);
+            if(user == null)
+                return false;
+            
+            user.Categories.Add(category);
+
             return true;
             
         }
