@@ -7,11 +7,11 @@ namespace FinanceManager.Services
     {
         private List<Category> _categories = new List<Category>();
 
-        private IUserRepository _users;
+        private IInvoiceRepository _invoices;
 
-        public CategoryService(IUserRepository users)
+        public CategoryService(IInvoiceRepository invoiceRepository)
         {
-            _users = users;
+            _invoices = invoiceRepository;
         }
 
         public List<Category> GetCategories() => _categories;
@@ -31,7 +31,7 @@ namespace FinanceManager.Services
 
             _categories.Add(category);
 
-            var user = _users.GetById(category.UserId);
+            var user = _invoices.GetById(category.InvoiceId);
             if(user == null)
                 return false;
             

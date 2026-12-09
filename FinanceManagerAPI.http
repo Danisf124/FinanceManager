@@ -23,7 +23,7 @@ Content-Type: application/json
 
 {
     "id": 1,
-    "user_id": 0,
+    "invoice_id": 0,
     "title": "invoice",
     "spent_amount" : 0.0,
     "category_limit_status": "NoLimit"
