@@ -9,20 +9,22 @@ namespace FinanceManager.Services
 
         private int _nextId = 1;
 
-        public bool CreateUser(string name)
+        public List<User> GetUsers() => _userList.Users;
+
+        public User GetUser(int userId)
         {
-            if(string.IsNullOrWhiteSpace(name))
+            var user = _userList.Users.FirstOrDefault(u => u.Id == userId);
+            if(user == null)
+                return null;
+            return user;
+        }
+
+        public bool AddUser(User newUser)
+        {
+            if(newUser == null)
                 return false;
 
-            name.Trim();
-
-            var user = new User
-            {
-                Id = _nextId++,
-                Name = name
-            };
-            _userList.Users.Add(user);
-            
+            _userList.Users.Add(newUser);
             return true;
         }
     }
