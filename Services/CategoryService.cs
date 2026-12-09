@@ -1,4 +1,4 @@
-
+using FinanceManager.Data;
 using FinanceManager.Models;
 
 namespace FinanceManager.Services
@@ -23,6 +23,7 @@ namespace FinanceManager.Services
             var category = new Category
             {
                 Id = _nextId++,
+                UserId = userId,
                 Title = title.Trim(),
                 CategoryLimit = categoryLimit,
                 SpentAmount = 0.0m,

@@ -5,7 +5,7 @@ namespace FinanceManager.Models
     {
         public int Id {get; set;}
         public string Name {get; set;} = "";
-        public List<Category> categories {get; set;}
-        public List<Invoice> invoices {get; set;}
+        public List<Category> Categories {get; set;}
+        public List<Invoice> Invoices {get; set;}
     }
 }
