@@ -4,6 +4,8 @@ namespace FinanceManager.Services
 {
     public interface IUserService
     {
-        public bool CreateUser(string name);
+        public List<User> GetUsers();
+        public User GetUser(int userId);
+        public bool AddUser(User newUser);
     }
 }
