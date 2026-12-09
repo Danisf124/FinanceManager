@@ -1,0 +1,14 @@
+@host = http://localhost:5018
+
+###
+POST {{host}}/api/user
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "Vasy"
+}
+
+###
+GET {{host}}/api/user
+Accept: application/json

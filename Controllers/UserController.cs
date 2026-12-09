@@ -1,0 +1,46 @@
+using FinanceManager.Models;
+using FinanceManager.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace FinanceManager.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UserController : ControllerBase
+    {
+        private readonly IUserService _userService;
+
+        public UserController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
+        // api/user
+        [HttpGet]
+        public ActionResult<List<User>> GetUsers()
+        {
+            var users = _userService.GetUsers();
+            if(users.Count == 0)
+                return Ok();
+            return users;
+        }
+
+        //api/user/{id}
+        [HttpGet("{id}")]
+        public ActionResult<User> GetUser(int userid)
+        {
+            var user = _userService.GetUser(userid);
+            if(user == null)
+                return NotFound();
+            return user;
+        }
+
+        // api/user
+        [HttpPost]
+        public IActionResult AddUser(User newUser)
+        {
+            var created = _userService.AddUser(newUser);
+            return CreatedAtAction(nameof(GetUser), new { id = created }, created);  
+        }
+    }
+}
