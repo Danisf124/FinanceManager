@@ -10,21 +10,19 @@ namespace FinanceManager.Services
 
         public bool CreateUser(string name)
         {
-            if(name != null)
-            {
-                name.Trim();
-
-                var user = new User
-                {
-                    Id = _nextId++,
-                    Name = name
-                };
-                _users.Add(user);
-                
-                return true;
-            }
-            else
+            if(string.IsNullOrWhiteSpace(name))
                 return false;
+
+            name.Trim();
+
+            var user = new User
+            {
+                Id = _nextId++,
+                Name = name
+            };
+            _users.Add(user);
+            
+            return true;
         }
 
         public bool AddInvoice(int userId, Invoice invoice)

@@ -1,4 +1,4 @@
-using System.Reflection.Metadata;
+
 using FinanceManager.Models;
 
 namespace FinanceManager.Services
@@ -10,35 +10,28 @@ namespace FinanceManager.Services
         
         public bool CreateCategory(string title, decimal? categoryLimit = null)
         {
-            if(title != null)
+           
+            if (string.IsNullOrWhiteSpace(title))
             {
-                if(categoryLimit != null)
-                {
-                    var LimitCategory = new Category
-                    {
-                        Id = _nextId++,
-                        Title = title,
-                        CategoryLimit = categoryLimit,
-                        SpentAmount = 0.0m,
-                        CategoryLimitStatus = Category.LimitStatus.WithinLimit
-                    };
-                    _categories.Add(LimitCategory);
-                    return true;
-                }
-
-                var noLimitCategory = new Category
-                {
-                    Id = _nextId++,
-                    Title = title,
-                    CategoryLimit = categoryLimit,
-                    SpentAmount = 0.0m,
-                    CategoryLimitStatus = Category.LimitStatus.NoLimit
-                };
-                _categories.Add(noLimitCategory);
-                return true;
-            }
-            else
                 return false;
+            }
+
+            var status = categoryLimit.HasValue
+                ? Category.LimitStatus.WithinLimit
+                : Category.LimitStatus.NoLimit;
+
+            var category = new Category
+            {
+                Id = _nextId++,
+                Title = title.Trim(),
+                CategoryLimit = categoryLimit,
+                SpentAmount = 0.0m,
+                CategoryLimitStatus = status
+            };
+
+            _categories.Add(category);
+            return true;
+            
         }
         public bool DeleteCategory(int categoryId)
         {

@@ -9,20 +9,18 @@ namespace FinanceManager.Services
 
         public bool CreateInvoice(string title, int userId, decimal totalMoney = 0.0m)
         {
-            if(title != null)
-            {
-                var newInvoice = new Invoice
-                {
-                    Id = _nextId++,
-                    Title = title,
-                    UserId = userId,
-                    TotalMoney = totalMoney
-                };
-                _invoices.Add(newInvoice);
-                return true;
-            }
-            else
+            if(string.IsNullOrWhiteSpace(title))
                 return false;
+            
+            var newInvoice = new Invoice
+            {
+                Id = _nextId++,
+                Title = title,
+                UserId = userId,
+                TotalMoney = totalMoney
+            };
+            _invoices.Add(newInvoice);
+            return true;
         }
         public bool DeleteInvoice(int invoiceId)
         {
