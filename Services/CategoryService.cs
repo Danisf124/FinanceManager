@@ -6,9 +6,10 @@ namespace FinanceManager.Services
     public class CategoryService : ICategoryService
     {
         private List<Category> _categories = new List<Category>();
+        private UserListHolder _userList = new UserListHolder(); 
         private int _nextId = 1;
         
-        public bool CreateCategory(string title, decimal? categoryLimit = null)
+        public bool CreateCategory(string title, int userId ,decimal? categoryLimit = null)
         {
            
             if (string.IsNullOrWhiteSpace(title))
