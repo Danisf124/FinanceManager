@@ -6,13 +6,17 @@ namespace FinanceManager.Services
     public class UserService : IUserService
     {
         private List<User> _users = new List<User>();
+        private int _nextId = 1;
 
-        public bool AddUser(string name)
+        public bool CreateUser(string name)
         {
             if(name != null)
             {
+                name.Trim();
+
                 var user = new User
                 {
+                    Id = _nextId++,
                     Name = name
                 };
                 _users.Add(user);
