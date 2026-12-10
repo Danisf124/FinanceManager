@@ -6,7 +6,7 @@ Content-Type: application/json
 
 {
     "id": 0,
-    "name": "Vasy"
+    "name": "Tom"
 }
 
 ###
@@ -37,9 +37,9 @@ POST {{host}}/api/category
 Content-Type: application/json
 
 {
-    "id": 1,
+    "id": 0,
     "invoice_id": 0,
-    "title": "invoice",
+    "title": "new Category",
     "spent_amount" : 0.0,
     "category_limit_status": "NoLimit"
 }

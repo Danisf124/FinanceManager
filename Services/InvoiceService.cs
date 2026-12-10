@@ -36,13 +36,13 @@ namespace FinanceManager.Services
             user.Invoices.Add(invoice);
             return true;
         }
-        public bool DeleteInvoice(int invoiceId)
+        /*public bool DeleteInvoice(int invoiceId)
         {
-            var invoice = _invoices.FirstOrDefault(i => i.Id == invoiceId);
+            var invoice = _invoices.GetById(invoiceId);
             if(invoice == null)
                 return false;
-            _invoices.Remove(invoice);
+            //_invoices.Remove(invoice);
             return true;
-        }
+        }*/
     }
 }

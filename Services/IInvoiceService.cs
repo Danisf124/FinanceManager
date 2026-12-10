@@ -8,7 +8,7 @@ namespace FinanceManager.Services
         public List<Invoice> GetAllInvoices();
         public Invoice GetInvoice(int invoiceId);
         public bool AddInvoice(Invoice invoice);
-        public bool DeleteInvoice(int invoiceId);
+       // public bool DeleteInvoice(int invoiceId);
         
     }
 }
