@@ -31,11 +31,11 @@ namespace FinanceManager.Services
 
             _categories.Add(category);
 
-            var user = _invoices.GetById(category.InvoiceId);
-            if(user == null)
+            var invoice = _invoices.GetById(category.InvoiceId);
+            if(invoice == null)
                 return false;
             
-            user.Categories.Add(category);
+            invoice.Categories.Add(category);
 
             return true;
             
