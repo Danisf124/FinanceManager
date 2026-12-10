@@ -6,6 +6,6 @@ namespace FinanceManager.Data
     {
         public Wallet? GetById(int walletId);
         public List<Wallet> GetAllWallets();
-        public bool Add(Wallet wallet);
+        public void Add(Wallet wallet);
     }
 }

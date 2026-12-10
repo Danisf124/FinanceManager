@@ -12,17 +12,12 @@ namespace FinanceManager.Data
         public User? GetById(int userId)
         {
             var user = _users.FirstOrDefault(u => u.Id == userId);
-            if(user == null)
-                return null;
             return user;
         }
 
-        public bool Add(User user)
+        public void Add(User user)
         {
-            if(user == null)
-                return false;
             _users.Add(user);
-            return true;
         }
     }
 }

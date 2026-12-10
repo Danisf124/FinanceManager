@@ -6,6 +6,6 @@ namespace FinanceManager.Data
     {
         public User? GetById(int userId);
         public List<User> GetAllUsers();
-        public bool Add(User user);
+        public void Add(User user);
     }
 }

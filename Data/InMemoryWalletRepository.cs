@@ -10,17 +10,14 @@ namespace FinanceManager.Data
         public Wallet? GetById(int walletId)
         {
             var wallet = _wallets.FirstOrDefault(w => w.Id == walletId);
-            if(wallet == null)
-                return null;
             return wallet;
         }
+
         public List<Wallet> GetAllWallets() => _wallets;
-        public bool Add(Wallet wallet)
-        {
-            if(wallet == null)
-                return false;
+
+        public void Add(Wallet wallet)
+        {           
             _wallets.Add(wallet);
-            return true;
         }
     }
 }
