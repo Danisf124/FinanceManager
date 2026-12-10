@@ -5,20 +5,21 @@ namespace FinanceManager.Services
 {
     public class CategoryService : ICategoryService
     {
-        private List<Category> _categories = new List<Category>();
 
         private IWalletRepository _wallets;
+        private ICategoryRepository _categories;
 
-        public CategoryService(IWalletRepository walletRepository)
+        public CategoryService(IWalletRepository walletRepository, ICategoryRepository categories)
         {
             _wallets = walletRepository;
+            _categories = categories;
         }
 
-        public List<Category> GetCategories() => _categories;
+        public List<Category> GetCategories() => _categories.GetAllCategories();
 
         public Category GetCategory(int categoryId)
         {
-            var category = _categories.FirstOrDefault(c => c.Id == categoryId);
+            var category = _categories.GetById(categoryId);
             if(category == null)
                 return null;
             return category;
@@ -40,9 +41,9 @@ namespace FinanceManager.Services
             return true;
             
         }
-        public bool DeleteCategory(int categoryId)
+        /*public bool DeleteCategory(int categoryId)
         {
-            var category = _categories.FirstOrDefault(c => c.Id == categoryId);
+            var category = _categories.GetById(categoryId);
             if(category != null)
             {
                 _categories.Remove(category);
@@ -51,10 +52,10 @@ namespace FinanceManager.Services
             else
                 return false;
             
-        }
+        }*/
         public bool ChangeCategoryTitle(int categoryId, string newTitle)
         {
-            var category = _categories.FirstOrDefault(c => c.Id == categoryId);
+            var category = _categories.GetById(categoryId);
 
             if(category != null)
             {
@@ -66,7 +67,7 @@ namespace FinanceManager.Services
         }
         public bool ChangeCategoryLimit(int categoryId, decimal? newLimit)
         {
-            var category = _categories.FirstOrDefault(c => c.Id == categoryId);
+            var category = _categories.GetById(categoryId);
 
             if(category != null)
             {
