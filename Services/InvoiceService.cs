@@ -5,19 +5,20 @@ namespace FinanceManager.Services
 {
     public class InvoiceService : IInvoiceService
     {
-        private List<Invoice> _invoices = new List<Invoice>();
+        private IInvoiceRepository _invoices;
         private IUserRepository _users;
         
-        public InvoiceService(IUserRepository users)
+        public InvoiceService(IUserRepository users, IInvoiceRepository invoiceRepository)
         {
             _users = users;
+            _invoices = invoiceRepository;
         }
 
-        public List<Invoice> GetAllInvoices() => _invoices;
+        public List<Invoice> GetAllInvoices() => _invoices.GetAllInvoices();
 
         public Invoice GetInvoice(int invoiceId)
         {
-            var invoice = _invoices.FirstOrDefault(i => i.Id == invoiceId);
+            var invoice = _invoices.GetById(invoiceId);
             if(invoice == null)
                 return null;
             return invoice;
