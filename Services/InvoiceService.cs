@@ -28,6 +28,11 @@ namespace FinanceManager.Services
             if(invoice == null)
                 return false;
             _invoices.Add(invoice);
+            
+            var user =  _users.GetById(invoice.UserId);
+            if(user == null)
+                return false;
+            user.Invoices.Add(invoice);
             return true;
         }
         public bool DeleteInvoice(int invoiceId)
