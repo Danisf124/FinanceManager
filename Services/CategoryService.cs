@@ -7,11 +7,11 @@ namespace FinanceManager.Services
     {
         private List<Category> _categories = new List<Category>();
 
-        private IInvoiceRepository _invoices;
+        private IWalletRepository _wallets;
 
-        public CategoryService(IInvoiceRepository invoiceRepository)
+        public CategoryService(IWalletRepository walletRepository)
         {
-            _invoices = invoiceRepository;
+            _wallets = walletRepository;
         }
 
         public List<Category> GetCategories() => _categories;
@@ -31,11 +31,11 @@ namespace FinanceManager.Services
 
             _categories.Add(category);
 
-            var invoice = _invoices.GetById(category.InvoiceId);
-            if(invoice == null)
+            var wallet = _wallets.GetById(category.WalletId);
+            if(wallet == null)
                 return false;
             
-            invoice.Categories.Add(category);
+            wallet.Categories.Add(category);
 
             return true;
             

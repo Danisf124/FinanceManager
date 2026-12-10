@@ -4,7 +4,7 @@ namespace FinanceManager.Models
     public class Category
     {
         public int Id {get; set;}
-        public int InvoiceId {get; set;}
+        public int WalletId {get; set;}
         public string Title {get; set;} = "";
         public decimal? CategoryLimit {get; set;} // Category can be without limit.
         public decimal SpentAmount {get; set;}

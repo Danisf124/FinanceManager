@@ -3,37 +3,37 @@ using FinanceManager.Data;
 
 namespace FinanceManager.Services
 {
-    public class InvoiceService : IInvoiceService
+    public class WalletService : IWalletService
     {
-        private IInvoiceRepository _invoices;
+        private IWalletRepository _wallets;
         private IUserRepository _users;
         
-        public InvoiceService(IUserRepository users, IInvoiceRepository invoiceRepository)
+        public WalletService(IUserRepository users, IWalletRepository walletRepository)
         {
             _users = users;
-            _invoices = invoiceRepository;
+            _wallets = walletRepository;
         }
 
-        public List<Invoice> GetAllInvoices() => _invoices.GetAllInvoices();
+        public List<Wallet> GetAllWallets() => _wallets.GetAllWallets();
 
-        public Invoice GetInvoice(int invoiceId)
+        public Wallet GetWallet(int walletId)
         {
-            var invoice = _invoices.GetById(invoiceId);
+            var invoice = _wallets.GetById(walletId);
             if(invoice == null)
                 return null;
             return invoice;
         }
 
-        public bool AddInvoice(Invoice invoice)
+        public bool AddWallet(Wallet wallet)
         {
-            if(invoice == null)
+            if(wallet == null)
                 return false;
-            _invoices.Add(invoice);
+            _wallets.Add(wallet);
             
-            var user =  _users.GetById(invoice.UserId);
+            var user =  _users.GetById(wallet.UserId);
             if(user == null)
                 return false;
-            user.Invoices.Add(invoice);
+            user.Wallets.Add(wallet);
             return true;
         }
         /*public bool DeleteInvoice(int invoiceId)

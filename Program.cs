@@ -10,9 +10,9 @@ builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.Co
 
 builder.Services.AddSingleton<IUserService, UserService>();
 builder.Services.AddSingleton<ICategoryService, CategoryService>();
-builder.Services.AddSingleton<IInvoiceService, InvoiceService>();
+builder.Services.AddSingleton<IWalletService, WalletService>();
 builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
-builder.Services.AddSingleton<IInvoiceRepository, InMemoryInvoiceRepository>();
+builder.Services.AddSingleton<IWalletRepository, InMemoryWalletRepository>();
 
 var app = builder.Build();
 

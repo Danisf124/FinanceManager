@@ -14,11 +14,11 @@ GET {{host}}/api/user
 Accept: application/json
 
 ###
-GET {{host}}/api/invoice
+GET {{host}}/api/wallet
 Accept: application/json
 
 ###
-POST {{host}}/api/invoice
+POST {{host}}/api/wallet
 Content-Type: application/json
 
 {
@@ -38,7 +38,7 @@ Content-Type: application/json
 
 {
     "id": 0,
-    "invoice_id": 0,
+    "wallet_id": 0,
     "title": "new Category",
     "spent_amount" : 0.0,
     "category_limit_status": "NoLimit"
