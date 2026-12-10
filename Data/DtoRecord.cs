@@ -11,11 +11,11 @@ namespace FinanceManager.Data
     }
     // User DTO
     public record UserDto(string Name, List<Wallet> Wallets);
-    public record CreateUserDto(string name);
+    public record CreateUserDto(string Name, int Id);
     
     // Wallet DTo
     public record WalletDto(string Title, decimal TotalMoney, List<Category> Categories);
-    public record CreateWalletDto(string Title, int UserId, decimal TotalMoney );
+    public record CreateWalletDto(string Title, int UserId, decimal TotalMoney, int Id );
 
     // Category DTO
     public record CategoryDto(
@@ -27,5 +27,5 @@ namespace FinanceManager.Data
         decimal? UsagePercentage,
         LimitStatus CategoryLimitStatus
         );
-    public record CreateCategoryRecord(string Title, int WalletId);
+    public record CreateCategoryRecord(string Title, int WalletId, int Id);
 }

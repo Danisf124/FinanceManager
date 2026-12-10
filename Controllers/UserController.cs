@@ -1,5 +1,6 @@
 using FinanceManager.Models;
 using FinanceManager.Services;
+using FinanceManager.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinanceManager.Controllers
@@ -17,7 +18,7 @@ namespace FinanceManager.Controllers
 
         // api/user
         [HttpGet]
-        public ActionResult<List<User>> GetUsers()
+        public ActionResult<List<UserDto>> GetUsers()
         {
             var users = _userService.GetUsers();
             if(users.Count == 0)
@@ -27,7 +28,7 @@ namespace FinanceManager.Controllers
 
         //api/user/{id}
         [HttpGet("{id}")]
-        public ActionResult<User> GetUser(int userid)
+        public ActionResult<UserDto> GetUser(int userid)
         {
             var user = _userService.GetUser(userid);
             if(user == null)
@@ -37,7 +38,7 @@ namespace FinanceManager.Controllers
 
         // api/user
         [HttpPost]
-        public IActionResult AddUser(User newUser)
+        public IActionResult AddUser(CreateUserDto newUser)
         {
             var created = _userService.AddUser(newUser);
             return CreatedAtAction(nameof(GetUser), new { id = created }, created);  

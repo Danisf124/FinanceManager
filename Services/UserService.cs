@@ -12,22 +12,30 @@ namespace FinanceManager.Services
             _users = users; 
         }
 
-        public List<User> GetUsers() => _users.GetAllUsers();
+        public List<UserDto> GetUsers()
+        {
+            var usersDto = new List<UserDto>();
+            foreach(var user in _users.GetAllUsers())
+            {
+                var userDto = new UserDto(user.Name, user.Wallets);
+                usersDto.Add(userDto);
+            }
+            return usersDto;
+        }
 
-        public User GetUser(int userId)
+        public UserDto GetUser(int userId)
         {
             var user = _users.GetById(userId);
             if(user == null)
                 return null;
-            return user;
+            return new UserDto(user.Name, user.Wallets);
         }
 
-        public bool AddUser(User newUser)
+        public bool AddUser(CreateUserDto newUser)
         {
             if(newUser == null)
                 return false;
-
-            _users.Add(newUser);
+            _users.Add(new User{Id = newUser.Id, Name = newUser.Name});
             return true;
         }
     }

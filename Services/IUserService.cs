@@ -1,11 +1,12 @@
 using FinanceManager.Models;
+using FinanceManager.Data;
 
 namespace FinanceManager.Services
 {
     public interface IUserService
     {
-        public List<User> GetUsers();
-        public User GetUser(int userId);
-        public bool AddUser(User newUser);
+        public List<UserDto> GetUsers();
+        public UserDto GetUser(int userId);
+        public bool AddUser(CreateUserDto newUser);
     }
 }
