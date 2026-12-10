@@ -10,7 +10,7 @@ namespace FinanceManager.Data
         Exceeded
     }
     // User DTO
-    public record UserDto(string Name, List<Wallet> Wallets);
+    public record UserDto(string Name, List<WalletDto> Wallets);
     public record CreateUserDto(string Name, int Id);
     
     // Wallet DTo

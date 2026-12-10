@@ -1,5 +1,6 @@
 using FinanceManager.Models;
 using FinanceManager.Data;
+using Microsoft.VisualBasic;
 
 namespace FinanceManager.Services
 {
@@ -14,27 +15,37 @@ namespace FinanceManager.Services
             _wallets = walletRepository;
         }
 
-        public List<Wallet> GetAllWallets() => _wallets.GetAllWallets();
-
-        public Wallet GetWallet(int walletId)
+        public List<WalletDto> GetAllWallets()
         {
-            var invoice = _wallets.GetById(walletId);
-            if(invoice == null)
-                return null;
-            return invoice;
+            var walletsDto = new List<WalletDto>();
+            foreach(var wallet in _wallets.GetAllWallets())
+            {
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, wallet.Categories));
+            }
+            return walletsDto;
         }
 
-        public bool AddWallet(Wallet wallet)
+        public WalletDto GetWallet(int walletId)
         {
+            var wallet = _wallets.GetById(walletId);
             if(wallet == null)
+                return null;
+            return new WalletDto(wallet.Title, wallet.TotalMoney, wallet.Categories);
+        }
+
+        public bool AddWallet(CreateWalletDto newWallet)
+        {
+            if(newWallet == null)
                 return false;
+            var wallet = new Wallet{Id = newWallet.Id, Title = newWallet.Title, TotalMoney = newWallet.TotalMoney, UserId = newWallet.UserId};
             _wallets.Add(wallet);
-            
-            var user =  _users.GetById(wallet.UserId);
+
+            var user = _users.GetById(wallet.UserId);
             if(user == null)
                 return false;
             user.Wallets.Add(wallet);
-            return true;
+            return true;   
+           
         }
         /*public bool DeleteInvoice(int invoiceId)
         {

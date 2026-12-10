@@ -1,13 +1,13 @@
-
+using FinanceManager.Data;
 using FinanceManager.Models;
 
 namespace FinanceManager.Services
 {
     public interface IWalletService
     {
-        public List<Wallet> GetAllWallets();
-        public Wallet GetWallet(int walletId);
-        public bool AddWallet(Wallet wallet);
+        public List<WalletDto> GetAllWallets();
+        public WalletDto GetWallet(int walletId);
+        public bool AddWallet(CreateWalletDto newWallet);
        // public bool DeleteWallet(int invoiceId);
         
     }

@@ -1,3 +1,4 @@
+using FinanceManager.Data;
 using FinanceManager.Models;
 using FinanceManager.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -17,7 +18,7 @@ namespace FinanceManager.Controllers
 
         // api/wallet
         [HttpGet]
-        public ActionResult<List<Wallet>> GetAllWallets()
+        public ActionResult<List<WalletDto>> GetAllWallets()
         {
             var wallets = _walletService.GetAllWallets();
             if(wallets.Count == 0)
@@ -29,7 +30,7 @@ namespace FinanceManager.Controllers
 
         // api/wallet/{id}
         [HttpGet("{id}")]
-        public ActionResult<Wallet> GetWallet(int walletId)
+        public ActionResult<WalletDto> GetWallet(int walletId)
         {
             var wallet = _walletService.GetWallet(walletId);
             if(wallet == null)
@@ -39,7 +40,7 @@ namespace FinanceManager.Controllers
 
         // api/wallet
         [HttpPost]
-        public IActionResult AddInvoice(Wallet wallet)
+        public IActionResult AddInvoice(CreateWalletDto wallet)
         {
             var created = _walletService.AddWallet(wallet);
             return CreatedAtAction(nameof(GetWallet), new { id = created }, created);  
