@@ -39,7 +39,7 @@ Content-Type: application/json
 {
     "id": 0,
     "wallet_id": 0,
-    "title": "new Category",
+    "title": "Category",
     "category_limit_status": "NoLimit",
     "category_limit": null
 }
