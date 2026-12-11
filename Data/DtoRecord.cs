@@ -1,3 +1,4 @@
+using System.Transactions;
 using FinanceManager.Data;
 
 namespace FinanceManager.Data
@@ -22,4 +23,8 @@ namespace FinanceManager.Data
         string CategoryLimitStatus
         );
     public record CreateCategoryDto(string Title, int WalletId, int Id, decimal? CategoryLimit);
+
+    // Transaction DTO
+    public record TransactionDto(string WalletTitle, string CategoryTitle, decimal Amount, DateTime TransactionDate);
+    public record CreateTransactionDto(int WalletId, int CategoryId, int Id, decimal Amount);
 }
