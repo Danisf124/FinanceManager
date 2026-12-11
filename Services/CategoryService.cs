@@ -1,5 +1,6 @@
 using FinanceManager.Data;
 using FinanceManager.Models;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace FinanceManager.Services
 {
@@ -15,31 +16,67 @@ namespace FinanceManager.Services
             _categories = categories;
         }
 
-        public List<Category> GetCategories() => _categories.GetAllCategories();
+        public List<CategoryDto> GetCategories()
+        {
+            var categoriesDto = new List<CategoryDto>();
+            foreach(var category in _categories.GetAllCategories())
+            {
+                categoriesDto.Add(new CategoryDto
+                (
+                    category.Title,
+                    category.CategoryLimit,
+                    category.SpentAmount,
+                    category.RemainingAmount,
+                    category.ExceededByAmount,
+                    category.UsagePercentage,
+                    category.CategoryLimitStatus.ToString()
+                ));
+            }
+            return categoriesDto;
+        }
 
-        public Category GetCategory(int categoryId)
+        public CategoryDto GetCategory(int categoryId)
         {
             var category = _categories.GetById(categoryId);
             if(category == null)
                 return null;
-            return category;
+            return new CategoryDto
+                (
+                    category.Title,
+                    category.CategoryLimit,
+                    category.SpentAmount,
+                    category.RemainingAmount,
+                    category.ExceededByAmount,
+                    category.UsagePercentage,
+                    category.CategoryLimitStatus.ToString()
+                );
         }
         
-        public bool AddCategory(Category category)
+        public bool AddCategory(CreateCategoryDto categoryDto)
         {
-            if(category == null)
+            if(categoryDto == null)
                 return false;
+            var status = categoryDto.CategoryLimit.HasValue
+            ? Category.LimitStatus.WithinLimit
+            : Category.LimitStatus.NoLimit;
+           
+            var category = new Category
+            {
+                Id = categoryDto.Id,
+                WalletId = categoryDto.WalletId,
+                Title = categoryDto.Title.Trim(),
+                CategoryLimit = categoryDto.CategoryLimit,
+                SpentAmount = 0.0m,
+                CategoryLimitStatus = status
+            }; 
 
             _categories.Add(category);
 
             var wallet = _wallets.GetById(category.WalletId);
             if(wallet == null)
                 return false;
-            
             wallet.Categories.Add(category);
-
             return true;
-            
         }
         /*public bool DeleteCategory(int categoryId)
         {

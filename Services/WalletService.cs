@@ -8,11 +8,13 @@ namespace FinanceManager.Services
     {
         private IWalletRepository _wallets;
         private IUserRepository _users;
+        private ICategoryRepository _categories;
         
-        public WalletService(IUserRepository users, IWalletRepository walletRepository)
+        public WalletService(IUserRepository users, IWalletRepository walletRepository, ICategoryRepository categories)
         {
             _users = users;
             _wallets = walletRepository;
+            _categories = categories;
         }
 
         public List<WalletDto> GetAllWallets()
@@ -20,7 +22,7 @@ namespace FinanceManager.Services
             var walletsDto = new List<WalletDto>();
             foreach(var wallet in _wallets.GetAllWallets())
             {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, wallet.Categories));
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories()));
             }
             return walletsDto;
         }
@@ -30,7 +32,7 @@ namespace FinanceManager.Services
             var wallet = _wallets.GetById(walletId);
             if(wallet == null)
                 return null;
-            return new WalletDto(wallet.Title, wallet.TotalMoney, wallet.Categories);
+            return new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories());
         }
 
         public bool AddWallet(CreateWalletDto newWallet)
@@ -55,5 +57,26 @@ namespace FinanceManager.Services
             //_invoices.Remove(invoice);
             return true;
         }*/
+
+        private List<CategoryDto> GetWalletCategories()
+        {
+            var categories = new List<CategoryDto>();
+
+            foreach(var category in _categories.GetAllCategories())
+            {
+               var categoryDto = new CategoryDto
+               (
+                    category.Title,
+                    category.CategoryLimit,
+                    category.SpentAmount,
+                    category.RemainingAmount,
+                    category.ExceededByAmount,
+                    category.UsagePercentage,
+                    category.CategoryLimitStatus.ToString()
+               );
+               categories.Add(categoryDto);
+            }
+            return categories;
+        }
     }
 }

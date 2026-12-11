@@ -1,3 +1,4 @@
+using FinanceManager.Data;
 using FinanceManager.Models;
 using FinanceManager.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -17,7 +18,7 @@ namespace FinanceManager.Controllers
 
         // api/category
         [HttpGet]
-        public ActionResult<List<Category>> GetCategories()
+        public ActionResult<List<CategoryDto>> GetCategories()
         {
             var categories = _categoryService.GetCategories();
             if(categories.Count == 0)
@@ -29,7 +30,7 @@ namespace FinanceManager.Controllers
 
         // api/category/{id}
         [HttpGet("{id}")]
-        public ActionResult<Category> GetCategory(int categoryId)
+        public ActionResult<CategoryDto> GetCategory(int categoryId)
         {
             var category = _categoryService.GetCategory(categoryId);
             if(category == null)
@@ -39,7 +40,7 @@ namespace FinanceManager.Controllers
 
         // api/category
         [HttpPost]
-        public IActionResult AddCategory(Category category)
+        public IActionResult AddCategory(CreateCategoryDto category)
         {
             var created = _categoryService.AddCategory(category);
             return CreatedAtAction(nameof(GetCategory), new { id = created }, created);  

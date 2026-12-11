@@ -7,11 +7,13 @@ namespace FinanceManager.Services
     {
         private IUserRepository _users;
         private IWalletRepository _wallets;
+        private ICategoryRepository _categories;
 
-        public UserService(IUserRepository users, IWalletRepository wallets)
+        public UserService(IUserRepository users, IWalletRepository wallets, ICategoryRepository categories)
         {
             _users = users; 
             _wallets = wallets;
+            _categories = categories;
         }
 
         public List<UserDto> GetUsers()
@@ -47,9 +49,30 @@ namespace FinanceManager.Services
             var walletsDto = new List<WalletDto>();
             foreach(var wallet in _wallets.GetAllWallets())
             {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, wallet.Categories));
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories()));
             }
             return walletsDto;
+        }
+
+        private List<CategoryDto> GetWalletCategories()
+        {
+            var categories = new List<CategoryDto>();
+
+            foreach(var category in _categories.GetAllCategories())
+            {
+               var categoryDto = new CategoryDto
+               (
+                    category.Title,
+                    category.CategoryLimit,
+                    category.SpentAmount,
+                    category.RemainingAmount,
+                    category.ExceededByAmount,
+                    category.UsagePercentage,
+                    category.CategoryLimitStatus.ToString()
+               );
+               categories.Add(categoryDto);
+            }
+            return categories;
         }
     }
 }

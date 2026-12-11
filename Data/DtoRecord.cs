@@ -1,20 +1,14 @@
-using FinanceManager.Models;
+using FinanceManager.Data;
 
 namespace FinanceManager.Data
 {   
-    public enum LimitStatus
-    {
-        NoLimit,
-        WithinLimit,
-        Warning,
-        Exceeded
-    }
+
     // User DTO
     public record UserDto(string Name, List<WalletDto> Wallets);
     public record CreateUserDto(string Name, int Id);
     
     // Wallet DTo
-    public record WalletDto(string Title, decimal TotalMoney, List<Category> Categories);
+    public record WalletDto(string Title, decimal TotalMoney, List<CategoryDto> Categories);
     public record CreateWalletDto(string Title, int UserId, decimal TotalMoney, int Id );
 
     // Category DTO
@@ -25,7 +19,7 @@ namespace FinanceManager.Data
         decimal? RemainingAmount,
         decimal? ExceededByAmount,
         decimal? UsagePercentage,
-        LimitStatus CategoryLimitStatus
+        string CategoryLimitStatus
         );
-    public record CreateCategoryRecord(string Title, int WalletId, int Id);
+    public record CreateCategoryDto(string Title, int WalletId, int Id, decimal? CategoryLimit);
 }

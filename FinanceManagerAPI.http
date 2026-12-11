@@ -25,7 +25,7 @@ Content-Type: application/json
     "id": 0,
     "title": "My money",
     "user_id": 0,
-    "total_money": 100.5
+    "total_money": 0
 }
 
 ###
@@ -40,6 +40,6 @@ Content-Type: application/json
     "id": 0,
     "wallet_id": 0,
     "title": "new Category",
-    "spent_amount" : 0.0,
-    "category_limit_status": "NoLimit"
+    "category_limit_status": "NoLimit",
+    "category_limit": null
 }
