@@ -8,11 +8,13 @@ namespace FinanceManager.Services
 
         private IWalletRepository _wallets;
         private ICategoryRepository _categories;
+        private ITransactionRepository _transactions;
 
-        public CategoryService(IWalletRepository walletRepository, ICategoryRepository categories)
+        public CategoryService(IWalletRepository walletRepository, ICategoryRepository categories, ITransactionRepository transactions )
         {
             _wallets = walletRepository;
             _categories = categories;
+            _transactions = transactions;
         }
 
         public List<CategoryDto> GetCategories()
@@ -28,7 +30,8 @@ namespace FinanceManager.Services
                     category.RemainingAmount,
                     category.ExceededByAmount,
                     category.UsagePercentage,
-                    category.CategoryLimitStatus.ToString()
+                    category.CategoryLimitStatus.ToString(),
+                    GetAllCategoryTransactions()
                 ));
             }
             return categoriesDto;
@@ -47,7 +50,8 @@ namespace FinanceManager.Services
                     category.RemainingAmount,
                     category.ExceededByAmount,
                     category.UsagePercentage,
-                    category.CategoryLimitStatus.ToString()
+                    category.CategoryLimitStatus.ToString(),
+                    GetCategoryTransactions(categoryId)
                 );
         }
         
@@ -113,5 +117,16 @@ namespace FinanceManager.Services
             else
                 return false;
         }
+
+        private List<TransactionDto> GetCategoryTransactions(int categoryId) =>
+        _transactions.GetAllTransactions()
+        .Where(t => t.CategoryId == categoryId)
+        .Select(t => t.ToDto())
+        .ToList();
+
+        private List<TransactionDto> GetAllCategoryTransactions() =>
+        _transactions.GetAllTransactions()
+        .Select(t => t.ToDto())
+        .ToList();
     }   
 }

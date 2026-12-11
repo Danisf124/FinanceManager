@@ -2,7 +2,7 @@ using FinanceManager.Models;
 
 namespace FinanceManager.Data
 {
-    public class InMemoryTransactionRepository
+    public class InMemoryTransactionRepository : ITransactionRepository
     {
         private List<Transaction> _transactions = new List<Transaction>();
 

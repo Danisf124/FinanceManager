@@ -1,6 +1,7 @@
 using FinanceManager.Models;
 using FinanceManager.Data;
 using Microsoft.VisualBasic;
+using Microsoft.AspNetCore.SignalR;
 
 namespace FinanceManager.Services
 {
@@ -9,12 +10,14 @@ namespace FinanceManager.Services
         private IWalletRepository _wallets;
         private IUserRepository _users;
         private ICategoryRepository _categories;
+        private ITransactionRepository _transactions;
         
-        public WalletService(IUserRepository users, IWalletRepository walletRepository, ICategoryRepository categories)
+        public WalletService(IUserRepository users, IWalletRepository walletRepository, ICategoryRepository categories, ITransactionRepository transactions)
         {
             _users = users;
             _wallets = walletRepository;
             _categories = categories;
+            _transactions = transactions;
         }
 
         public List<WalletDto> GetAllWallets()
@@ -22,7 +25,7 @@ namespace FinanceManager.Services
             var walletsDto = new List<WalletDto>();
             foreach(var wallet in _wallets.GetAllWallets())
             {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories()));
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetAllWalletCategories(), GetAllWalletTransactions()));
             }
             return walletsDto;
         }
@@ -32,7 +35,7 @@ namespace FinanceManager.Services
             var wallet = _wallets.GetById(walletId);
             if(wallet == null)
                 return null;
-            return new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories());
+            return new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories(walletId), GetWalletTransactions(walletId));
         }
 
         public bool AddWallet(CreateWalletDto newWallet)
@@ -67,28 +70,26 @@ namespace FinanceManager.Services
             return true;
         }
 
-        private List<CategoryDto> GetWalletCategories()
-        {
-            var categories = new List<CategoryDto>();
+        private List<CategoryDto> GetWalletCategories(int walletId) =>
+        _categories.GetAllCategories()
+        .Where(c => c.WalletId == walletId)
+        .Select(c => c.ToDto())
+        .ToList();
+        
+        private List<CategoryDto> GetAllWalletCategories() =>
+        _categories.GetAllCategories()
+        .Select(c => c.ToDto())
+        .ToList();
 
-            foreach(var category in _categories.GetAllCategories())
-            {
-               var categoryDto = new CategoryDto
-               (
-                    category.Title,
-                    category.CategoryLimit,
-                    category.SpentAmount,
-                    category.RemainingAmount,
-                    category.ExceededByAmount,
-                    category.UsagePercentage,
-                    category.CategoryLimitStatus.ToString()
-               );
-               categories.Add(categoryDto);
-            }
-            return categories;
-        }
+        private List<TransactionDto> GetWalletTransactions(int walletId) =>
+        _transactions.GetAllTransactions()
+        .Where(t => t.WalletId == walletId)
+        .Select(t => t.ToDto())
+        .ToList();
 
-
-
+        private List<TransactionDto> GetAllWalletTransactions() =>
+        _transactions.GetAllTransactions()
+        .Select(t => t.ToDto())
+        .ToList();
     }
 }

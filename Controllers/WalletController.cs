@@ -10,11 +10,13 @@ namespace FinanceManager.Controllers
     public class WalletController : ControllerBase
     {
         private readonly IWalletService _walletService;
+        private readonly ITransactionService _transactionService;
         public record AmountRequest(decimal Amount);
 
-        public WalletController(IWalletService walletService)
+        public WalletController(IWalletService walletService, ITransactionService transactionService)
         {
             _walletService = walletService;
+            _transactionService = transactionService;
         }
 
         // api/wallet
@@ -41,7 +43,7 @@ namespace FinanceManager.Controllers
 
         // api/wallet
         [HttpPost]
-        public IActionResult AddInvoice(CreateWalletDto wallet)
+        public IActionResult AddWallet(CreateWalletDto wallet)
         {
             var created = _walletService.AddWallet(wallet);
             return CreatedAtAction(nameof(GetWallet), new { id = created }, created);  
@@ -60,5 +62,26 @@ namespace FinanceManager.Controllers
 
             return NoContent();
         }
+
+        // api/wallet/transaction
+        [HttpGet("transaction")]
+        public ActionResult<List<TransactionDto>> GetWalletTransactions()
+        {
+            var transactions = _transactionService.GetAllTransactions();
+            if(transactions.Count == 0)
+                return Ok(transactions);
+            return transactions;
+        }
+
+        // api/wallet/transaction/{id}
+        [HttpGet("transaction/{id}")]
+        public ActionResult<TransactionDto> GetWalletTransaction(int id)
+        {
+            var transaction = _transactionService.GetTransaction(id);
+            if(transaction == null)
+                return NotFound();
+            return transaction;
+        }
+
     }
 }

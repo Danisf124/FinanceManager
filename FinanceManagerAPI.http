@@ -51,3 +51,18 @@ Content-Type: application/json
     "category_limit_status": "NoLimit",
     "category_limit": null
 }
+
+###
+GET {{host}}/api/category/transaction
+Accept: application/json
+
+###
+POST {{host}}/api/category/transaction
+Content-Type: application/json
+
+{
+    "wallet_id": 0,
+    "category_id": 0,
+    "id": 0,
+    "amount": 100
+}

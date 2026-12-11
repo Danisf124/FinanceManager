@@ -1,5 +1,6 @@
 using FinanceManager.Data;
 using FinanceManager.Models;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace FinanceManager.Services
 {
@@ -22,7 +23,7 @@ namespace FinanceManager.Services
             var usersDto = new List<UserDto>();
             foreach(var user in _users.GetAllUsers())
             {
-                usersDto.Add(new UserDto(user.Name, GetUserWallets()));
+                usersDto.Add(new UserDto(user.Name, GetAllUserWallets()));
             }
             return usersDto;
         }
@@ -33,7 +34,7 @@ namespace FinanceManager.Services
             var user = _users.GetById(userId);
             if(user == null)
                 return null;
-            return new UserDto(user.Name, GetUserWallets());
+            return new UserDto(user.Name, GetUserWallets(userId));
         }
 
         public bool AddUser(CreateUserDto newUser)
@@ -44,35 +45,17 @@ namespace FinanceManager.Services
             return true;
         }
 
-        private List<WalletDto> GetUserWallets()
-        {
-            var walletsDto = new List<WalletDto>();
-            foreach(var wallet in _wallets.GetAllWallets())
-            {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories()));
-            }
-            return walletsDto;
-        }
+        private List<WalletDto> GetUserWallets(int userId) =>
+        _wallets.GetAllWallets()
+        .Where(w => w.UserId == userId)
+        .Select(w => w.ToDto())
+        .ToList();
 
-        private List<CategoryDto> GetWalletCategories()
-        {
-            var categories = new List<CategoryDto>();
+        private List<WalletDto> GetAllUserWallets() =>
+        _wallets.GetAllWallets()
+        .Select(w => w.ToDto())
+        .ToList();
 
-            foreach(var category in _categories.GetAllCategories())
-            {
-               var categoryDto = new CategoryDto
-               (
-                    category.Title,
-                    category.CategoryLimit,
-                    category.SpentAmount,
-                    category.RemainingAmount,
-                    category.ExceededByAmount,
-                    category.UsagePercentage,
-                    category.CategoryLimitStatus.ToString()
-               );
-               categories.Add(categoryDto);
-            }
-            return categories;
-        }
+        
     }
 }

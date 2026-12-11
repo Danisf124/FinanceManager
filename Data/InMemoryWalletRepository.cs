@@ -19,5 +19,6 @@ namespace FinanceManager.Data
         {           
             _wallets.Add(wallet);
         }
+
     }
 }
