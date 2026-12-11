@@ -58,6 +58,15 @@ namespace FinanceManager.Services
             return true;
         }*/
 
+        public bool DepositWallet(int walletId, decimal amount)
+        {
+            var wallet = _wallets.GetById(walletId);
+            if(wallet == null)
+                return false;
+            wallet.TotalMoney += amount;
+            return true;
+        }
+
         private List<CategoryDto> GetWalletCategories()
         {
             var categories = new List<CategoryDto>();
@@ -78,5 +87,8 @@ namespace FinanceManager.Services
             }
             return categories;
         }
+
+
+
     }
 }
