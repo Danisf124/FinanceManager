@@ -11,5 +11,6 @@ namespace FinanceManager.Models
         public int WalletId {get; set;}
         public int CategoryId {get; set;}
         public decimal Amount {get; set;}
+        public DateTime TransactionDate {get; set;}
     }
 }
