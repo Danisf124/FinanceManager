@@ -29,6 +29,14 @@ Content-Type: application/json
 }
 
 ###
+POST {{host}}/api/wallet/0/deposit
+Content-Type: application/json
+
+{
+    "amount": 100
+}
+
+###
 GET {{host}}/api/category
 Accept: application/json
 

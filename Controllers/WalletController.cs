@@ -10,6 +10,7 @@ namespace FinanceManager.Controllers
     public class WalletController : ControllerBase
     {
         private readonly IWalletService _walletService;
+        public record AmountRequest(decimal Amount);
 
         public WalletController(IWalletService walletService)
         {
@@ -44,6 +45,20 @@ namespace FinanceManager.Controllers
         {
             var created = _walletService.AddWallet(wallet);
             return CreatedAtAction(nameof(GetWallet), new { id = created }, created);  
+        }
+
+        // api/wallet/{id}/deposit/
+        [HttpPost("{id:int}/deposit")]
+        public IActionResult DepositWallet(int id, [FromBody] AmountRequest request)
+        {
+            if (request.Amount <= 0)
+                return BadRequest("Сума має бути більшою за нуль");
+
+            var success = _walletService.DepositWallet(id, request.Amount);
+            if (!success)
+                return NotFound();
+
+            return NoContent();
         }
     }
 }
