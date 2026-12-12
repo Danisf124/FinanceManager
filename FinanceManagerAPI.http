@@ -10,7 +10,23 @@ Content-Type: application/json
 }
 
 ###
+POST {{host}}/api/user
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "Andrew"
+}
+
+###
 GET {{host}}/api/user
+Accept: application/json
+
+###
+GET {{host}}/api/user/0
+Accept: application/json
+
+GET {{host}}/api/user/1
 Accept: application/json
 
 ###
