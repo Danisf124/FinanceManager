@@ -39,7 +39,7 @@ Content-Type: application/json
 
 {
     "id": 0,
-    "title": "My money",
+    "title": "MonoBank",
     "userId": 0,
     "totalMoney": 0
 }
@@ -51,7 +51,7 @@ Content-Type: application/json
 
 {
     "id": 1,
-    "title": "Andrew Money",
+    "title": "PrivatBank",
     "userId": 1,
     "totalMoney": 1000.0
 }
@@ -81,10 +81,10 @@ POST {{host}}/api/category
 Content-Type: application/json
 
 {
-   "title": "MonoBank",
+   "title": "Shopping",
    "walletId": 0,
    "id": 0,
-   "categoryLimit": null
+   "categoryLimit": 100.5
 }
 
 ###
@@ -92,7 +92,7 @@ POST {{host}}/api/category
 Content-Type: application/json
 
 {
-   "title": "PrivatBank",
+   "title": "Service",
    "walletId": 1,
    "id": 1,
    "categoryLimit": null
