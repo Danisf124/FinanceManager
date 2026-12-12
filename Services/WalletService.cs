@@ -25,12 +25,12 @@ namespace FinanceManager.Services
             var walletsDto = new List<WalletDto>();
             foreach(var wallet in _wallets.GetAllWallets())
             {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetAllWalletCategories(), GetAllWalletTransactions()));
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetWalletCategories(wallet.Id), GetWalletTransactions(wallet.Id)));
             }
             return walletsDto;
         }
 
-        public WalletDto GetWallet(int walletId)
+        public WalletDto? GetWallet(int walletId)
         {
             var wallet = _wallets.GetById(walletId);
             if(wallet == null)
@@ -42,6 +42,7 @@ namespace FinanceManager.Services
         {
             if(newWallet == null)
                 return false;
+                
             var wallet = new Wallet{Id = newWallet.Id, Title = newWallet.Title, TotalMoney = newWallet.TotalMoney, UserId = newWallet.UserId};
             _wallets.Add(wallet);
 
@@ -76,20 +77,12 @@ namespace FinanceManager.Services
         .Select(c => c.ToDto())
         .ToList();
         
-        private List<CategoryDto> GetAllWalletCategories() =>
-        _categories.GetAllCategories()
-        .Select(c => c.ToDto())
-        .ToList();
-
         private List<TransactionDto> GetWalletTransactions(int walletId) =>
         _transactions.GetAllTransactions()
         .Where(t => t.WalletId == walletId)
         .Select(t => t.ToDto())
         .ToList();
 
-        private List<TransactionDto> GetAllWalletTransactions() =>
-        _transactions.GetAllTransactions()
-        .Select(t => t.ToDto())
-        .ToList();
+
     }
 }

@@ -31,7 +31,7 @@ namespace FinanceManager.Services
                     category.ExceededByAmount,
                     category.UsagePercentage,
                     category.CategoryLimitStatus.ToString(),
-                    GetAllCategoryTransactions()
+                    GetCategoryTransactions(category.Id)
                 ));
             }
             return categoriesDto;
@@ -42,6 +42,7 @@ namespace FinanceManager.Services
             var category = _categories.GetById(categoryId);
             if(category == null)
                 return null;
+                
             return new CategoryDto
                 (
                     category.Title,
@@ -124,9 +125,5 @@ namespace FinanceManager.Services
         .Select(t => t.ToDto())
         .ToList();
 
-        private List<TransactionDto> GetAllCategoryTransactions() =>
-        _transactions.GetAllTransactions()
-        .Select(t => t.ToDto())
-        .ToList();
     }   
 }

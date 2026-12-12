@@ -19,11 +19,10 @@ namespace FinanceManager.Services
 
         public List<UserDto> GetUsers()
         {
-
             var usersDto = new List<UserDto>();
-            foreach(var user in _users.GetAllUsers())
+            foreach (var user in _users.GetAllUsers())
             {
-                usersDto.Add(new UserDto(user.Name, GetAllUserWallets()));
+                usersDto.Add(new UserDto(user.Name,GetUserWallets(user.Id)));
             }
             return usersDto;
         }
@@ -50,12 +49,6 @@ namespace FinanceManager.Services
         .Where(w => w.UserId == userId)
         .Select(w => w.ToDto())
         .ToList();
-
-        private List<WalletDto> GetAllUserWallets() =>
-        _wallets.GetAllWallets()
-        .Select(w => w.ToDto())
-        .ToList();
-
         
     }
 }

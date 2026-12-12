@@ -40,8 +40,20 @@ Content-Type: application/json
 {
     "id": 0,
     "title": "My money",
-    "user_id": 0,
-    "total_money": 0
+    "userId": 0,
+    "totalMoney": 0
+}
+
+###
+
+POST {{host}}/api/wallet
+Content-Type: application/json
+
+{
+    "id": 1,
+    "title": "Andrew Money",
+    "userId": 1,
+    "totalMoney": 1000.0
 }
 
 ###
@@ -53,6 +65,14 @@ Content-Type: application/json
 }
 
 ###
+POST {{host}}/api/wallet/1/deposit
+Content-Type: application/json
+
+{
+    "amount": 1000
+}
+
+###
 GET {{host}}/api/category
 Accept: application/json
 
@@ -61,12 +81,23 @@ POST {{host}}/api/category
 Content-Type: application/json
 
 {
-    "id": 0,
-    "wallet_id": 0,
-    "title": "Category",
-    "category_limit_status": "NoLimit",
-    "category_limit": null
+   "title": "MonoBank",
+   "walletId": 0,
+   "id": 0,
+   "categoryLimit": null
 }
+
+###
+POST {{host}}/api/category
+Content-Type: application/json
+
+{
+   "title": "PrivatBank",
+   "walletId": 1,
+   "id": 1,
+   "categoryLimit": null
+}
+
 
 ###
 GET {{host}}/api/category/transaction
@@ -77,8 +108,20 @@ POST {{host}}/api/category/transaction
 Content-Type: application/json
 
 {
-    "wallet_id": 0,
-    "category_id": 0,
+    "walletId": 0,
+    "categoryId": 0,
     "id": 0,
     "amount": 100
 }
+
+###
+POST {{host}}/api/category/transaction
+Content-Type: application/json
+
+{
+    "walletId": 1,
+    "categoryId": 1,
+    "id": 1,
+    "amount": 500
+}
+

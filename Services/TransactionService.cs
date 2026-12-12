@@ -18,7 +18,7 @@ namespace FinanceManager.Services
             _categories = categories;
         }
 
-        public TransactionDto GetTransaction(int transactionId)
+        public TransactionDto? GetTransaction(int transactionId)
         {
             var transaction = _transaction.GetById(transactionId);
             if(transaction == null)
@@ -38,6 +38,13 @@ namespace FinanceManager.Services
         {
             if(newTransaction == null)
                 return false;
+
+            if(newTransaction.Amount <0)
+            {    
+                Console.WriteLine("DEBUG: Transaction amount can't be leas than zero");
+                return false;
+            }
+            
             var transaction = new Transaction
             {
                 Id = newTransaction.Id,
@@ -47,16 +54,32 @@ namespace FinanceManager.Services
                 TransactionDate = DateTime.Now
             };
 
-            _transaction.Add(transaction);
-
             var wallet = _wallets.GetById(transaction.WalletId);
             if(wallet == null)
+            {
+                Console.WriteLine("DEBUG: Can't find wallet by id");
                 return false;
-            wallet.WalletTransactions.Add(transaction);
-
+            }
             var category = _categories.GetById(transaction.CategoryId);
             if(category == null)
+            {
+                Console.WriteLine("DEBUG: Can't find category by id");
                 return false;
+            }
+
+            if(transaction.Amount > wallet.TotalMoney)
+            {
+                Console.WriteLine("DEBUG: Wallet don't have enough money to compleat this transaction");   
+                return false;
+            }
+
+            _transaction.Add(transaction);
+
+            wallet.TotalMoney -= transaction.Amount;
+            wallet.WalletTransactions.Add(transaction);
+
+            category.SpentAmount += transaction.Amount;
+
             category.CategoryTransactions.Add(transaction);
 
             return true;
