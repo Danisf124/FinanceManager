@@ -9,7 +9,8 @@ namespace FinanceManager.Data
     {
         public static UserDto ToDto(this User u) => new(
             u.Name,
-            u.Wallets.Select(w => w.ToDto()).ToList()
+            u.Wallets.Select(w => w.ToDto()).ToList(),
+            u.MountReports.Select(w => w.ToDto()).ToList()
         );
         
         public static WalletDto ToDto(this Wallet w) => new(
@@ -35,6 +36,14 @@ namespace FinanceManager.Data
             t.CategoryId,
             t.Amount,
             t.TransactionDate
+        );
+
+        public static MonthlyReportDto ToDto(this MonthlyReport mr) => new(
+            mr.MonthlySpending,
+            mr.MonthlyCategoriesStatus,
+            mr.TopSpendingCategories,
+            mr.TopExceededCategories,
+            mr.MonthlySpendingDynamics
         );
     }
 }

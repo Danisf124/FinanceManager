@@ -43,5 +43,7 @@ namespace FinanceManager.Controllers
             var created = _userService.AddUser(newUser);
             return CreatedAtAction(nameof(GetUser), new { id = created }, created);  
         }
+
+
     }
 }

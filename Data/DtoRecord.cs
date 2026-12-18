@@ -1,11 +1,12 @@
 using System.Transactions;
 using FinanceManager.Data;
+using FinanceManager.Models;
 
 namespace FinanceManager.Data
 {   
 
     // User DTO
-    public record UserDto(string Name, List<WalletDto> Wallets);
+    public record UserDto(string Name, List<WalletDto> Wallets, List<MonthlyReportDto> MonthlyReports);
     public record CreateUserDto(string Name, int Id);
     
     // Wallet DTo
@@ -28,4 +29,7 @@ namespace FinanceManager.Data
     // Transaction DTO
     public record TransactionDto(int WalletId, int CategoryId, decimal Amount, DateTime TransactionDate);
     public record CreateTransactionDto(int WalletId, int CategoryId, int Id, decimal Amount);
+
+    // Monthly report DTO
+    public record MonthlyReportDto(decimal MonthlySpending, List<string> MonthlyCategoriesStatus, List<Category> TopSpendingCategories, List<Category> TopExceededCategories, decimal? MonthlySpendingDynamics);
 }
