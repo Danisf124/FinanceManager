@@ -100,6 +100,7 @@ namespace FinanceManager.Services
                 else if(category.UsagePercentage > 100)
                 {
                     category.CategoryLimitStatus = Category.LimitStatus.Exceeded;
+                    category.RemainingAmount = 0;
                 }
             }
 
