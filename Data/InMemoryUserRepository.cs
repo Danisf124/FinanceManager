@@ -7,7 +7,7 @@ namespace FinanceManager.Data
     {
         private List<User> _users = new List<User>();
 
-        public List<User> GetAllUsers() => _users;
+        public List<User> GetAll() => _users;
 
         public User? GetById(int userId)
         {
@@ -19,5 +19,6 @@ namespace FinanceManager.Data
         {
             _users.Add(user);
         }
+
     }
 }

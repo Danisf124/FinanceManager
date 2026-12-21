@@ -17,7 +17,7 @@ namespace FinanceManager.Data
             w.Title,
             w.TotalMoney,
             w.Categories.Select(c => c.ToDto()).ToList(),
-            w.WalletTransactions.Select(t => t.ToDto()).ToList()
+            w.Transactions.Select(t => t.ToDto()).ToList()
         );
 
         public static CategoryDto ToDto(this Category c) => new(
@@ -28,7 +28,7 @@ namespace FinanceManager.Data
             c.ExceededByAmount,
             c.UsagePercentage,
             c.CategoryLimitStatus.ToString(),
-            c.CategoryTransactions.Select(t => t.ToDto()).ToList()
+            c.Transactions.Select(t => t.ToDto()).ToList()
         );
 
         public static TransactionDto ToDto(this Transaction t) => new(
@@ -39,11 +39,11 @@ namespace FinanceManager.Data
         );
 
         public static MonthlyReportDto ToDto(this MonthlyReport mr) => new(
-            mr.MonthlySpending,
-            mr.MonthlyCategoriesStatus,
+            mr.Spending,
+            mr.CategoriesStatus,
             mr.TopSpendingCategories,
             mr.TopExceededCategories,
-            mr.MonthlySpendingDynamics
+            mr.SpendingDynamics
         );
     }
 }

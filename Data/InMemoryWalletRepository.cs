@@ -13,11 +13,18 @@ namespace FinanceManager.Data
             return wallet;
         }
 
-        public List<Wallet> GetAllWallets() => _wallets;
+        public List<Wallet> GetAll() => _wallets;
 
         public void Add(Wallet wallet)
         {           
             _wallets.Add(wallet);
+        }
+
+        public User? GetUser(int walletId, List<User> users)
+        {
+            var wallet = GetById(walletId);
+            var user = users.FirstOrDefault(u => u.Id == wallet.UserId);
+            return user;
         }
 
     }

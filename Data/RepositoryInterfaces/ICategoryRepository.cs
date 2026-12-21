@@ -5,7 +5,9 @@ namespace FinanceManager.Data
     public interface ICategoryRepository
     {
         public Category? GetById(int categoryId);
-        public List<Category> GetAllCategories();
+        public List<Category> GetAll();
         public void Add(Category category);
+        public Wallet GetWallet(int categoryId, List<Wallet> wallets);
+        public List<Transaction> GetTransactions(int categoryId);
     }
 }

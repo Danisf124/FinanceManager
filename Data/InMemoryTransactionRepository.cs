@@ -1,4 +1,5 @@
 using FinanceManager.Models;
+using Microsoft.VisualBasic;
 
 namespace FinanceManager.Data
 {
@@ -6,7 +7,7 @@ namespace FinanceManager.Data
     {
         private List<Transaction> _transactions = new List<Transaction>();
 
-        public List<Transaction> GetAllTransactions() => _transactions;
+        public List<Transaction> GetAll() => _transactions;
 
         public Transaction? GetById(int transactionId)
         {
@@ -17,6 +18,19 @@ namespace FinanceManager.Data
         public void Add(Transaction transaction)
         {
             _transactions.Add(transaction);
+        }
+
+        public Category? GetCategory(int transactionId, List<Category> categories)
+        {
+            var transaction = GetById(transactionId);
+            var category = categories.FirstOrDefault(c => c.Id == transaction.CategoryId);
+            return category;
+        }
+        public Wallet? GetWallet(int transactionId, List<Wallet> wallets)
+        {
+            var transaction = GetById(transactionId);
+            var wallet = wallets.FirstOrDefault(w => w.Id == transaction.WalletId);
+            return wallet;
         }
     }
 }

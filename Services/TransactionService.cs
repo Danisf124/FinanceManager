@@ -1,7 +1,6 @@
 using FinanceManager.Models;
 using FinanceManager.Data;
-using System.Linq.Expressions;
-using Microsoft.AspNetCore.Mvc.TagHelpers;
+
 
 namespace FinanceManager.Services
 {
@@ -25,15 +24,17 @@ namespace FinanceManager.Services
                 return null;
             return new TransactionDto(transaction.WalletId, transaction.CategoryId, transaction.Amount, transaction.TransactionDate);
         }
+
         public List<TransactionDto> GetAllTransactions()
         {
             var transactionDto = new List<TransactionDto>();
-            foreach(var transaction in _transaction.GetAllTransactions())
+            foreach(var transaction in _transaction.GetAll())
             {
                 transactionDto.Add(new TransactionDto(transaction.WalletId, transaction.CategoryId, transaction.Amount, transaction.TransactionDate));
             }
             return transactionDto;
         }
+
         public bool AddTransaction(CreateTransactionDto newTransaction)
         {
             if(newTransaction == null)
@@ -54,13 +55,13 @@ namespace FinanceManager.Services
                 TransactionDate = DateTime.Now
             };
 
-            var wallet = _wallets.GetById(transaction.WalletId);
+            var wallet = _transaction.GetWallet(transaction.Id, _wallets.GetAll());
             if(wallet == null)
             {
                 Console.WriteLine("DEBUG: Can't find wallet by id");
                 return false;
             }
-            var category = _categories.GetById(transaction.CategoryId);
+            var category = _transaction.GetCategory(transaction.Id, _categories.GetAll());
             if(category == null)
             {
                 Console.WriteLine("DEBUG: Can't find category by id");
@@ -76,7 +77,7 @@ namespace FinanceManager.Services
             _transaction.Add(transaction);
 
             wallet.TotalMoney -= transaction.Amount;
-            wallet.WalletTransactions.Add(transaction);
+            wallet.Transactions.Add(transaction);
 
             category.SpentAmount += transaction.Amount;
 
@@ -104,7 +105,7 @@ namespace FinanceManager.Services
                 }
             }
 
-            category.CategoryTransactions.Add(transaction);
+            category.Transactions.Add(transaction);
 
             return true;
         }

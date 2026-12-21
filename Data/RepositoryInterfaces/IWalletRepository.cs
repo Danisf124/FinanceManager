@@ -5,7 +5,9 @@ namespace FinanceManager.Data
     public interface IWalletRepository
     {
         public Wallet? GetById(int walletId);
-        public List<Wallet> GetAllWallets();
+        public List<Wallet> GetAll();
         public void Add(Wallet wallet);
+        public User? GetUser(int walletId, List<User> users); 
+
     }
 }

@@ -1,5 +1,3 @@
-using System.Transactions;
-using FinanceManager.Data;
 using FinanceManager.Models;
 
 namespace FinanceManager.Data
@@ -32,4 +30,5 @@ namespace FinanceManager.Data
 
     // Monthly report DTO
     public record MonthlyReportDto(decimal MonthlySpending, List<string> MonthlyCategoriesStatus, List<Category> TopSpendingCategories, List<Category> TopExceededCategories, decimal? MonthlySpendingDynamics);
+    
 }

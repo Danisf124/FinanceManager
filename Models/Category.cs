@@ -19,6 +19,6 @@ namespace FinanceManager.Models
             Exceeded
         }
         public LimitStatus CategoryLimitStatus {get; set;}
-        public List<Transaction> CategoryTransactions {get; set;} = new List<Transaction>();
+        public List<Transaction> Transactions {get; set;} = new List<Transaction>();
     }
 }

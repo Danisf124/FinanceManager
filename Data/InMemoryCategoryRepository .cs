@@ -6,7 +6,7 @@ namespace FinanceManager.Data
     {
         private List<Category> _categories = new List<Category>();
 
-        public List<Category> GetAllCategories() => _categories;
+        public List<Category> GetAll() => _categories;
 
         public Category? GetById(int categoryId)
         {
@@ -17,6 +17,19 @@ namespace FinanceManager.Data
         public void Add(Category category)
         {
             _categories.Add(category);
+        }
+
+        public Wallet? GetWallet(int categoryId, List<Wallet> wallets)
+        {
+            var category = GetById(categoryId);
+            var wallet = wallets.FirstOrDefault(w => w.Id == category.WalletId);
+            return wallet;
+        }
+
+        public List<Transaction> GetTransactions(int categoryId)
+        {
+            var category = GetById(categoryId);
+            return category.Transactions;
         }
     }
 }

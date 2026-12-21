@@ -5,25 +5,21 @@ namespace FinanceManager.Services
 {
     public class CategoryService : ICategoryService
     {
-
         private DateTime _periodStart = CurrentMonthStart();
-
-        private IWalletRepository _wallets;
         private ICategoryRepository _categories;
-        private ITransactionRepository _transactions;
+        private IWalletRepository _wallets;
 
-        public CategoryService(IWalletRepository walletRepository, ICategoryRepository categories, ITransactionRepository transactions )
+        public CategoryService(IWalletRepository wallets, ICategoryRepository categories)
         {
-            _wallets = walletRepository;
+            _wallets = wallets;
             _categories = categories;
-            _transactions = transactions;
         }
 
         public List<CategoryDto> GetCategories()
         {
             
             var categoriesDto = new List<CategoryDto>();
-            foreach(var category in _categories.GetAllCategories())
+            foreach(var category in _categories.GetAll())
             {
                 MountCategoryClear(category.Id);
                 categoriesDto.Add(new CategoryDto
@@ -82,7 +78,7 @@ namespace FinanceManager.Services
 
             _categories.Add(category);
 
-            var wallet = _wallets.GetById(category.WalletId);
+            var wallet = _categories.GetWallet(category.Id, _wallets.GetAll());
             if(wallet == null)
                 return false;
             wallet.Categories.Add(category);
@@ -137,7 +133,7 @@ namespace FinanceManager.Services
                 category.RemainingAmount = null;
                 category.ExceededByAmount = null;
                 category.UsagePercentage = null;
-                category.CategoryTransactions.Clear();
+                category.Transactions.Clear();
                 _periodStart = currentStart;
                 return true;
             }
@@ -156,10 +152,8 @@ namespace FinanceManager.Services
         }
         
         private List<TransactionDto> GetCategoryTransactions(int categoryId) =>
-        _transactions.GetAllTransactions()
-        .Where(t => t.CategoryId == categoryId)
-        .Select(t => t.ToDto())
+        _categories.GetTransactions(categoryId)
+        .Select(w => w.ToDto())
         .ToList();
-
     }   
 }

@@ -1,27 +1,21 @@
 using FinanceManager.Data;
 using FinanceManager.Models;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Mvc.TagHelpers;
 
 namespace FinanceManager.Services
 {
     public class UserService : IUserService
     {
         private IUserRepository _users;
-        private IWalletRepository _wallets;
-        private ICategoryRepository _categories;
 
-        public UserService(IUserRepository users, IWalletRepository wallets, ICategoryRepository categories)
+        public UserService(IUserRepository users)
         {
             _users = users; 
-            _wallets = wallets;
-            _categories = categories;
         }
     
         public List<UserDto> GetUsers()
         {
             var usersDto = new List<UserDto>();
-            foreach (var user in _users.GetAllUsers())
+            foreach (var user in _users.GetAll())
             {
                 usersDto.Add(new UserDto(user.Name,GetUserWallets(user.Id), GetUserReports(user.Id)));
             }
@@ -47,12 +41,18 @@ namespace FinanceManager.Services
         }
 
 
-        private List<WalletDto> GetUserWallets(int userId) =>
-        _wallets.GetAllWallets()
-        .Where(w => w.UserId == userId)
-        .Select(w => w.ToDto())
-        .ToList();
-
+        private List<WalletDto> GetUserWallets(int userId)
+        {
+            var user = _users.GetById(userId);
+            if(user == null)
+                return null;
+            
+            var wallets = 
+            user.Wallets
+            .Select(w => w.ToDto())
+            .ToList();
+            return wallets;
+        }
         private List<MonthlyReportDto> GetUserReports(int userId)
         {
             var user = _users.GetById(userId);
@@ -63,7 +63,6 @@ namespace FinanceManager.Services
             user.MountReports
             .Select(mr => mr.ToDto())
             .ToList();
-
             return userReports;
         }
         
