@@ -8,7 +8,7 @@ namespace FinanceManager.Data
     public record CreateUserDto(string Name, int Id);
     
     // Wallet DTo
-    public record WalletDto(string Title, decimal TotalMoney, List<CategoryDto> Categories, List<TransactionDto> WalletTransactions);
+    public record WalletDto(string Title, decimal TotalMoney, List<CategoryDto> Categories, List<TransactionDto> Transactions);
     public record CreateWalletDto(string Title, int UserId, decimal TotalMoney, int Id );
 
     // Category DTO
@@ -19,10 +19,10 @@ namespace FinanceManager.Data
         decimal? RemainingAmount,
         decimal? ExceededByAmount,
         decimal? UsagePercentage,
-        string CategoryLimitStatus,
-        List<TransactionDto> CategoryTransactions
+        string LimitStatus,
+        List<TransactionDto> Transactions
         );
-    public record CreateCategoryDto(string Title, int WalletId, int Id, decimal? CategoryLimit);
+    public record CreateCategoryDto(string Title, int WalletId, int Id, decimal? Limit);
 
     // Transaction DTO
     public record TransactionDto(int WalletId, int CategoryId, decimal Amount, DateTime TransactionDate);

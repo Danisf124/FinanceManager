@@ -84,7 +84,7 @@ Content-Type: application/json
    "title": "Shopping",
    "walletId": 0,
    "id": 0,
-   "categoryLimit": 100.0
+   "limit": 100.0
 }
 
 ###
@@ -95,7 +95,7 @@ Content-Type: application/json
    "title": "Service",
    "walletId": 1,
    "id": 1,
-   "categoryLimit": null
+   "limit": null
 }
 
 

@@ -17,15 +17,15 @@ namespace FinanceManager.Services
 
         public List<CategoryDto> GetCategories()
         {
-            
+
             var categoriesDto = new List<CategoryDto>();
-            foreach(var category in _categories.GetAll())
+            foreach (var category in _categories.GetAll())
             {
                 MountCategoryClear(category.Id);
                 categoriesDto.Add(new CategoryDto
                 (
                     category.Title,
-                    category.CategoryLimit,
+                    category.Limit,
                     category.SpentAmount,
                     category.RemainingAmount,
                     category.ExceededByAmount,
@@ -40,15 +40,15 @@ namespace FinanceManager.Services
         public CategoryDto GetCategory(int categoryId)
         {
             var category = _categories.GetById(categoryId);
-            if(category == null)
+            if (category == null)
                 return null;
 
             MountCategoryClear(category.Id);
-                
+
             return new CategoryDto
                 (
                     category.Title,
-                    category.CategoryLimit,
+                    category.Limit,
                     category.SpentAmount,
                     category.RemainingAmount,
                     category.ExceededByAmount,
@@ -57,29 +57,29 @@ namespace FinanceManager.Services
                     GetCategoryTransactions(categoryId)
                 );
         }
-        
+
         public bool AddCategory(CreateCategoryDto categoryDto)
         {
-            if(categoryDto == null)
+            if (categoryDto == null)
                 return false;
-            var status = categoryDto.CategoryLimit.HasValue
+            var status = categoryDto.Limit.HasValue
             ? Category.LimitStatus.WithinLimit
             : Category.LimitStatus.NoLimit;
-           
+
             var category = new Category
             {
                 Id = categoryDto.Id,
                 WalletId = categoryDto.WalletId,
                 Title = categoryDto.Title.Trim(),
-                CategoryLimit = categoryDto.CategoryLimit,
+                Limit = categoryDto.Limit,
                 SpentAmount = 0.0m,
                 CategoryLimitStatus = status
-            }; 
+            };
 
             _categories.Add(category);
 
             var wallet = _categories.GetWallet(category.Id, _wallets.GetAll());
-            if(wallet == null)
+            if (wallet == null)
                 return false;
             wallet.Categories.Add(category);
             return true;
@@ -100,7 +100,7 @@ namespace FinanceManager.Services
         {
             var category = _categories.GetById(categoryId);
 
-            if(category != null)
+            if (category != null)
             {
                 category.Title = newTitle;
                 return true;
@@ -112,9 +112,9 @@ namespace FinanceManager.Services
         {
             var category = _categories.GetById(categoryId);
 
-            if(category != null)
+            if (category != null)
             {
-                category.CategoryLimit = newLimit;
+                category.Limit = newLimit;
                 return true;
             }
             else
@@ -124,7 +124,7 @@ namespace FinanceManager.Services
         public bool MountCategoryClear(int categoryId)
         {
             var category = _categories.GetById(categoryId);
-            if(category == null)
+            if (category == null)
                 return false;
             var currentStart = CurrentMonthStart();
             if (currentStart > _periodStart)
@@ -150,10 +150,10 @@ namespace FinanceManager.Services
             var now = DateTime.UtcNow;
             return new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         }
-        
+
         private List<TransactionDto> GetCategoryTransactions(int categoryId) =>
         _categories.GetTransactions(categoryId)
         .Select(w => w.ToDto())
         .ToList();
-    }   
+    }
 }

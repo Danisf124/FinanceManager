@@ -81,14 +81,14 @@ namespace FinanceManager.Services
 
             category.SpentAmount += transaction.Amount;
 
-            if(category.CategoryLimit.HasValue)
+            if(category.Limit.HasValue)
             {
-                category.RemainingAmount = category.CategoryLimit - category.SpentAmount;
+                category.RemainingAmount = category.Limit - category.SpentAmount;
 
-                if(category.SpentAmount > category.CategoryLimit)
-                    category.ExceededByAmount = (category.CategoryLimit - category.SpentAmount)*-1;
+                if(category.SpentAmount > category.Limit)
+                    category.ExceededByAmount = (category.Limit - category.SpentAmount)*-1;
 
-                category.UsagePercentage = category.SpentAmount / category.CategoryLimit * 100;
+                category.UsagePercentage = category.SpentAmount / category.Limit * 100;
                 
                 decimal usagePercentage = category.UsagePercentage.Value;
                 Math.Round(usagePercentage, 1);

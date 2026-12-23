@@ -22,7 +22,7 @@ namespace FinanceManager.Data
 
         public static CategoryDto ToDto(this Category c) => new(
             c.Title,
-            c.CategoryLimit,
+            c.Limit,
             c.SpentAmount,
             c.RemainingAmount,
             c.ExceededByAmount,
