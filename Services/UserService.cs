@@ -1,5 +1,7 @@
-using FinanceManager.Data;
+using FinanceManager.Data.DTO;
 using FinanceManager.Models;
+using FinanceManager.Data.RepositoryInterfaces;
+using FinanceManager.Services.ServicesInterfaces;
 
 namespace FinanceManager.Services
 {

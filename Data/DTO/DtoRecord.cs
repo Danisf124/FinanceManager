@@ -1,6 +1,6 @@
 using FinanceManager.Models;
 
-namespace FinanceManager.Data
+namespace FinanceManager.Data.DTO
 {   
 
     // User DTO

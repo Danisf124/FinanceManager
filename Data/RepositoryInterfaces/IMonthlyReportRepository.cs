@@ -1,6 +1,6 @@
 using FinanceManager.Models;
 
-namespace FinanceManager.Data
+namespace FinanceManager.Data.RepositoryInterfaces
 {
     public interface IMonthlyReportRepository
     {

@@ -1,6 +1,5 @@
-using FinanceManager.Models;
-using FinanceManager.Services;
-using FinanceManager.Data;
+using FinanceManager.Services.ServicesInterfaces;
+using FinanceManager.Data.DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinanceManager.Controllers

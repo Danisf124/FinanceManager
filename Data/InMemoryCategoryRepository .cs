@@ -1,4 +1,5 @@
 using FinanceManager.Models;
+using FinanceManager.Data.RepositoryInterfaces;
 
 namespace FinanceManager.Data
 {

@@ -1,7 +1,7 @@
-using FinanceManager.Data;
+using FinanceManager.Data.DTO;
 using FinanceManager.Models;
 
-namespace FinanceManager.Services
+namespace FinanceManager.Services.ServicesInterfaces
 {
     public interface ICategoryService
     {

@@ -3,7 +3,7 @@ using System.Linq;
 using FinanceManager.Data;
 using FinanceManager.Models;
 
-namespace FinanceManager.Data
+namespace FinanceManager.Data.DTO
 {
     public static class DtoMapping
     {

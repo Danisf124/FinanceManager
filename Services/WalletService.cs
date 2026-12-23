@@ -1,7 +1,7 @@
 using FinanceManager.Models;
-using FinanceManager.Data;
-using Microsoft.VisualBasic;
-using Microsoft.AspNetCore.SignalR;
+using FinanceManager.Data.DTO;
+using FinanceManager.Data.RepositoryInterfaces;
+using FinanceManager.Services.ServicesInterfaces;
 
 namespace FinanceManager.Services
 {

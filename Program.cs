@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using FinanceManager.Data.RepositoryInterfaces;
 using FinanceManager.Data;
-using FinanceManager.Models;
+using FinanceManager.Services.ServicesInterfaces;
 using FinanceManager.Services;
 
 var builder = WebApplication.CreateBuilder(args);

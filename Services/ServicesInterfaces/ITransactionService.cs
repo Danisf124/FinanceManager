@@ -1,8 +1,6 @@
-using FinanceManager.Models;
-using FinanceManager.Data;
+using FinanceManager.Data.DTO;
 
-
-namespace FinanceManager.Services
+namespace FinanceManager.Services.ServicesInterfaces
 {
     public interface ITransactionService
     {
