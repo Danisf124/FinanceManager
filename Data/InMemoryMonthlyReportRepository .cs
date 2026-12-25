@@ -7,7 +7,7 @@ namespace FinanceManager.Data
     {
         private List<MonthlyReport> _monthlyReports = new List<MonthlyReport>();
 
-        public List<MonthlyReport> GetAllReports() => _monthlyReports; 
+        public List<MonthlyReport> GetAll() => _monthlyReports; 
 
         public MonthlyReport? GetById(int monthlyReportId)
         {

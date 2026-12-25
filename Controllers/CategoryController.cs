@@ -51,12 +51,12 @@ namespace FinanceManager.Controllers
         public IActionResult AddTransaction(CreateTransactionDto newTransaction)
         {
             var created = _transactionService.AddTransaction(newTransaction);
-            return CreatedAtAction(nameof(GetWalletTransaction), new { id = created }, created);  
+            return CreatedAtAction(nameof(GetCategoryTransaction), new { id = created }, created);  
         }
 
         // api/category/transaction
         [HttpGet("transaction")]
-        public ActionResult<List<TransactionDto>> GetWalletTransactions()
+        public ActionResult<List<TransactionDto>> GetCategoryTransactions()
         {
             var transactions = _transactionService.GetAllTransactions();
             if(transactions.Count == 0)
@@ -66,7 +66,7 @@ namespace FinanceManager.Controllers
 
         // api/category/transaction/{id}
         [HttpGet("transaction/{id}")]
-        public ActionResult<TransactionDto> GetWalletTransaction(int id)
+        public ActionResult<TransactionDto> GetCategoryTransaction(int id)
         {
             var transaction = _transactionService.GetTransaction(id);
             if(transaction == null)

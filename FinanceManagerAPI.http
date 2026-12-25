@@ -5,7 +5,7 @@ POST {{host}}/api/user
 Content-Type: application/json
 
 {
-    "id": 0,
+    "id": 1,
     "name": "Tom"
 }
 
@@ -14,7 +14,7 @@ POST {{host}}/api/user
 Content-Type: application/json
 
 {
-    "id": 1,
+    "id": 2,
     "name": "Andrew"
 }
 
@@ -38,10 +38,10 @@ POST {{host}}/api/wallet
 Content-Type: application/json
 
 {
-    "id": 0,
+    "id": 1,
     "title": "MonoBank",
-    "userId": 0,
-    "totalMoney": 0
+    "userId": 1,
+    "totalMoney": 1000
 }
 
 ###
@@ -50,9 +50,9 @@ POST {{host}}/api/wallet
 Content-Type: application/json
 
 {
-    "id": 1,
+    "id": 2,
     "title": "PrivatBank",
-    "userId": 1,
+    "userId": 2,
     "totalMoney": 1000.0
 }
 
@@ -82,8 +82,8 @@ Content-Type: application/json
 
 {
    "title": "Shopping",
-   "walletId": 0,
-   "id": 0,
+   "walletId": 1,
+   "id": 1,
    "limit": 100.0
 }
 
@@ -93,8 +93,8 @@ Content-Type: application/json
 
 {
    "title": "Service",
-   "walletId": 1,
-   "id": 1,
+   "walletId": 2,
+   "id": 2,
    "limit": null
 }
 
@@ -108,9 +108,9 @@ POST {{host}}/api/category/transaction
 Content-Type: application/json
 
 {
-    "walletId": 0,
-    "categoryId": 0,
-    "id": 0,
+    "walletId": 1,
+    "categoryId": 1,
+    "id": 1,
     "amount": 80
 }
 
@@ -119,9 +119,9 @@ POST {{host}}/api/category/transaction
 Content-Type: application/json
 
 {
-    "walletId": 1,
-    "categoryId": 1,
-    "id": 1,
+    "walletId": 2,
+    "categoryId": 2,
+    "id": 2,
     "amount": 500
 }
 

@@ -56,13 +56,13 @@ namespace FinanceManager.Services
                 TransactionDate = DateTime.Now
             };
 
-            var wallet = _transaction.GetWallet(transaction.Id, _wallets.GetAll());
+            var wallet = _wallets.GetById(transaction.WalletId);
             if(wallet == null)
             {
                 Console.WriteLine("DEBUG: Can't find wallet by id");
                 return false;
             }
-            var category = _transaction.GetCategory(transaction.Id, _categories.GetAll());
+            var category = _categories.GetById(transaction.CategoryId);
             if(category == null)
             {
                 Console.WriteLine("DEBUG: Can't find category by id");
