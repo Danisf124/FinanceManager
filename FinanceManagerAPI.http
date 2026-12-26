@@ -41,7 +41,7 @@ Content-Type: application/json
     "id": 1,
     "title": "MonoBank",
     "userId": 1,
-    "totalMoney": 1000
+    "totalMoney": 0
 }
 
 ###
@@ -57,7 +57,7 @@ Content-Type: application/json
 }
 
 ###
-POST {{host}}/api/wallet/0/deposit
+POST {{host}}/api/wallet/1/deposit
 Content-Type: application/json
 
 {
@@ -65,7 +65,7 @@ Content-Type: application/json
 }
 
 ###
-POST {{host}}/api/wallet/1/deposit
+POST {{host}}/api/wallet/2/deposit
 Content-Type: application/json
 
 {
@@ -128,4 +128,4 @@ Content-Type: application/json
 ###
 POST {{host}}/api/user/report/1
 Content-Type: application/json
-
+    
