@@ -8,6 +8,7 @@ namespace FinanceManager.Services.ServicesInterfaces
         public List<UserDto> GetUsers();
         public UserDto GetUser(int userId);
         public bool AddUser(CreateUserDto newUser);
-        //public bool CreateMonthlyReport(int userId);
-    }
+        public bool UpdateName(int userId,string name);
+        public bool Delete(int userId);
+    }   
 }

@@ -42,6 +42,23 @@ namespace FinanceManager.Services
             return true;
         }
 
+        public bool UpdateName(int userId, string name)
+        {
+            var user = _users.GetById(userId);
+            if(user == null)
+                return false;
+            user.Name = name;
+            return true;
+        }
+
+        public bool Delete(int userId)
+        {
+            var user = _users.GetById(userId);
+            if(user == null)
+                return false;
+            _users.Delete(user);
+            return true;    
+        }
 
         private List<WalletDto> GetUserWallets(int userId)
         {
@@ -55,6 +72,7 @@ namespace FinanceManager.Services
             .ToList();
             return wallets;
         }
+
         
     }
 }

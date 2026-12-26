@@ -54,6 +54,22 @@ namespace FinanceManager.Controllers
             return report;
         }
 
+        [HttpPatch("name")]
+        public IActionResult UpdateName(int userId, string name)
+        {
+            var update = _userService.UpdateName(userId, name);
+            if(update == false)
+                return NotFound();
+            return Ok();
+        }
 
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            var deleted = _userService.Delete(id);
+            if(deleted == false)
+                return NotFound();
+            return Ok();
+        }        
     }
 }

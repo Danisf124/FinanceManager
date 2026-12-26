@@ -8,5 +8,6 @@ namespace FinanceManager.Data.RepositoryInterfaces
         public List<User> GetAll();
         public void Add(User user);
         public List<Wallet> GetWallet(int userId);
+        public void Delete(User user);
     }
 }

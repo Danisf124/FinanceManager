@@ -26,5 +26,10 @@ namespace FinanceManager.Data
             var user = GetById(userId);
             return user.Wallets;
         }
+
+        public void Delete(User user)
+        {
+            _users.Remove(user);
+        }
     }
 }
