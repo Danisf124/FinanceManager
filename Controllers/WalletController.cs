@@ -48,6 +48,24 @@ namespace FinanceManager.Controllers
             return CreatedAtAction(nameof(GetWallet), new { id = created }, created);  
         }
 
+        [HttpPatch("title/{id:int}")]
+        public IActionResult UpdateTitle(int id, string title)
+        {
+            var updated = _walletService.UpdateTitle(id, title);
+            if(updated == false)
+                return NotFound();
+            return Ok();
+        }
+
+        [HttpDelete("{id:int}")]
+        public IActionResult Delete(int id)
+        {
+            var deleted = _walletService.Delete(id);
+            if(deleted == false)
+                return NotFound();
+            return Ok();
+        }
+
         // api/wallet/{id}/deposit/
         [HttpPost("{id:int}/deposit")]
         public IActionResult DepositWallet(int id, [FromBody] AmountRequest request)
@@ -59,7 +77,7 @@ namespace FinanceManager.Controllers
             if (!success)
                 return NotFound();
 
-            return NoContent();
+            return Ok();
         }
 
         // api/wallet/transaction

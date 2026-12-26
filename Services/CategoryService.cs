@@ -86,37 +86,34 @@ namespace FinanceManager.Services
             wallet.Categories.Add(category);
             return true;
         }
-        /*public bool DeleteCategory(int categoryId)
+        public bool Delete(int categoryId)
         {
             var category = _categories.GetById(categoryId);
-            if(category != null)
-            {
-                _categories.Remove(category);
-                return true;
-            }
-            else
+            if(category == null)    
                 return false;
-            
-        }*/
-        public bool ChangeCategoryTitle(int categoryId, string newTitle)
+            _categories.Delete(category);
+            return true;
+        }
+
+        public bool UpdateTitle(int categoryId, string title)
         {
             var category = _categories.GetById(categoryId);
 
             if (category != null)
             {
-                category.Title = newTitle;
+                category.Title = title;
                 return true;
             }
             else
                 return false;
         }
-        public bool ChangeCategoryLimit(int categoryId, decimal? newLimit)
+        public bool UpdateLimit(int categoryId, decimal? limit)
         {
             var category = _categories.GetById(categoryId);
 
             if (category != null)
             {
-                category.Limit = newLimit;
+                category.Limit = limit;
                 return true;
             }
             else

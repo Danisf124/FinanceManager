@@ -49,14 +49,24 @@ namespace FinanceManager.Services
             return true;   
            
         }
-        /*public bool DeleteInvoice(int invoiceId)
+
+        public bool Delete(int invoiceId)
         {
-            var invoice = _invoices.GetById(invoiceId);
-            if(invoice == null)
+            var wallet = _wallets.GetById(invoiceId);
+            if(wallet == null)
                 return false;
-            //_invoices.Remove(invoice);
+            _wallets.Delete(wallet);
             return true;
-        }*/
+        }
+
+        public bool UpdateTitle(int walletId, string title)
+        {
+            var wallet = _wallets.GetById(walletId);
+            if(wallet == null)
+                return false;
+            wallet.Title = title;
+            return true;
+        }
 
         public bool DepositWallet(int walletId, decimal amount)
         {

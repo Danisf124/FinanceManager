@@ -32,5 +32,10 @@ namespace FinanceManager.Data
             var category = GetById(categoryId);
             return category.Transactions;
         }
+
+        public void Delete(Category category)
+        {
+            _categories.Remove(category);
+        }
     }
 }

@@ -27,5 +27,14 @@ namespace FinanceManager.Data
             return user;
         }
 
+        public void Delete(Wallet wallet)
+        {
+            _wallets.Remove(wallet);
+        }
+
+        
+
+
+
     }
 }

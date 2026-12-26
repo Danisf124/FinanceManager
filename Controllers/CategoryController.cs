@@ -46,6 +46,34 @@ namespace FinanceManager.Controllers
             return CreatedAtAction(nameof(GetCategory), new { id = created }, created);  
         }
 
+        [HttpDelete("{id:int}")]
+        public IActionResult Delete(int id)
+        {
+            var deleted = _categoryService.Delete(id);
+            if(deleted == false)
+                return NotFound();
+            return Ok();
+        }
+
+        [HttpPatch("title/{id:int}")]
+        public IActionResult UpdateTitle(int id, string title)
+        {
+            var updated = _categoryService.UpdateTitle(id, title);
+            if(updated == false)
+                return NotFound();
+            return Ok();
+        }
+
+        [HttpPatch("title/{id:int}")]
+        public IActionResult UpdateLimit(int id, decimal? limit)
+        {
+            var updated = _categoryService.UpdateLimit(id, limit);
+            if(updated == false)
+                return NotFound();
+            return Ok();
+        }
+
+
         // api/category/transaction
         [HttpPost("transaction")] 
         public IActionResult AddTransaction(CreateTransactionDto newTransaction)

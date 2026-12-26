@@ -8,8 +8,8 @@ namespace FinanceManager.Services.ServicesInterfaces
         public List<CategoryDto> GetCategories();
         public CategoryDto GetCategory(int categoryId);
         public bool AddCategory(CreateCategoryDto categoryDto);
-        //public bool DeleteCategory(int categoryId);
-        public bool ChangeCategoryTitle(int categoryId, string newTitle);
-        public bool ChangeCategoryLimit(int categoryId, decimal? newLimit);
+        public bool Delete(int categoryId);
+        public bool UpdateTitle(int categoryId, string title);
+        public bool UpdateLimit(int categoryId, decimal? limit);
     }
 }

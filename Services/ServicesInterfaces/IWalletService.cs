@@ -9,7 +9,8 @@ namespace FinanceManager.Services.ServicesInterfaces
         public WalletDto GetWallet(int walletId);
         public bool AddWallet(CreateWalletDto newWallet);
         public bool DepositWallet(int walletId, decimal amount);
-       // public bool DeleteWallet(int invoiceId);
+        public bool Delete(int walletId);
+        public bool UpdateTitle(int walletId, string title);
         
     }
 }
