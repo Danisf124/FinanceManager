@@ -125,3 +125,7 @@ Content-Type: application/json
     "amount": 500
 }
 
+###
+POST {{host}}/api/user/report/1
+Content-Type: application/json
+

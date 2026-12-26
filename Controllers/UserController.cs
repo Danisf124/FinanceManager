@@ -9,10 +9,12 @@ namespace FinanceManager.Controllers
     public class UserController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IMonthlyReportService _monthlyReportService;
 
-        public UserController(IUserService userService)
+        public UserController(IUserService userService, IMonthlyReportService monthlyReportService)
         {
             _userService = userService;
+            _monthlyReportService = monthlyReportService;
         }
 
         // api/user
@@ -27,9 +29,9 @@ namespace FinanceManager.Controllers
 
         //api/user/{id}
         [HttpGet("{id}")]
-        public ActionResult<UserDto> GetUser(int userid)
+        public ActionResult<UserDto> GetUser(int id)
         {
-            var user = _userService.GetUser(userid);
+            var user = _userService.GetUser(id);
             if(user == null)
                 return NotFound();
             return user;
@@ -41,6 +43,15 @@ namespace FinanceManager.Controllers
         {
             var created = _userService.AddUser(newUser);
             return CreatedAtAction(nameof(GetUser), new { id = created }, created);  
+        }
+
+        [HttpPost("report/{id}")]
+        public ActionResult<MonthlyReportDto> CreateMonthlyReport(int id)
+        {
+            var report = _monthlyReportService.CreateMonthlyReport(id);
+            if(report == null)
+                return NotFound();
+            return report;
         }
 
 

@@ -19,7 +19,7 @@ namespace FinanceManager.Services
             var usersDto = new List<UserDto>();
             foreach (var user in _users.GetAll())
             {
-                usersDto.Add(new UserDto(user.Name,GetUserWallets(user.Id), GetUserReports(user.Id)));
+                usersDto.Add(new UserDto(user.Name,GetUserWallets(user.Id)));
             }
             return usersDto;
         }
@@ -30,7 +30,7 @@ namespace FinanceManager.Services
             var user = _users.GetById(userId);
             if(user == null)
                 return null;
-            return new UserDto(user.Name, GetUserWallets(userId), GetUserReports(user.Id));
+            return new UserDto(user.Name, GetUserWallets(userId));
         }
 
         public bool AddUser(CreateUserDto newUser)
@@ -55,19 +55,6 @@ namespace FinanceManager.Services
             .ToList();
             return wallets;
         }
-        private List<MonthlyReportDto> GetUserReports(int userId)
-        {
-            var user = _users.GetById(userId);
-            if(user == null)
-                return null;
-
-            var userReports =
-            user.MountReports
-            .Select(mr => mr.ToDto())
-            .ToList();
-            return userReports;
-        }
-        
         
     }
 }

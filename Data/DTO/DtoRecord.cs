@@ -1,3 +1,4 @@
+using System.Reflection.Metadata;
 using FinanceManager.Models;
 
 namespace FinanceManager.Data.DTO
@@ -7,8 +8,7 @@ namespace FinanceManager.Data.DTO
     public record UserDto
     (
         string Name, 
-        List<WalletDto> Wallets, 
-        List<MonthlyReportDto> MonthlyReports
+        List<WalletDto> Wallets
     );
 
     public record CreateUserDto
@@ -75,16 +75,24 @@ namespace FinanceManager.Data.DTO
     // Monthly report DTO
     public record MonthlyReportDto
     (
-        decimal Spending, 
-        List<string> CategoriesStatus, 
-        List<Category> TopSpendingCategories, 
-        List<Category> TopExceededCategories, 
-        decimal? SpendingDynamics
+        int UserId,
+        //decimal TotalIncome,
+        decimal TotalSpent,
+        //decimal NetCashFlow,
+        IReadOnlyList<MonthlyCategoryReportDto> Categories
     );
 
-    public record CreateMonthlyReportDto
+    public record MonthlyCategoryReportDto
     (
-        int Id,
-        int UserId
+        int CategoryId,
+        string Title,
+        decimal? Limit,
+        decimal SpentAmount,
+        decimal? RemainingAmount,
+        decimal? ExceededByAmount,
+        decimal? UsagePercentage,
+        string Status
     );
+
+   
 }

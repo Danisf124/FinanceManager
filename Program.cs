@@ -17,8 +17,7 @@ builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 builder.Services.AddSingleton<IWalletRepository, InMemoryWalletRepository>();
 builder.Services.AddSingleton<ICategoryRepository, InMemoryCategoryRepository>();
 builder.Services.AddSingleton<ITransactionRepository, InMemoryTransactionRepository>();
-builder.Services.AddSingleton<IMonthlyReportRepository, InMemoryMonthlyReportRepository>();
-
+builder.Services.AddTransient<IMonthlyReportService, MonthlyReportService>();
 var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");

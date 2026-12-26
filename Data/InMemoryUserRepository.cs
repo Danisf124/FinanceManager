@@ -21,5 +21,10 @@ namespace FinanceManager.Data
             _users.Add(user);
         }
 
+        public List<Wallet> GetWallet(int userId)
+        {
+            var user = GetById(userId);
+            return user.Wallets;
+        }
     }
 }

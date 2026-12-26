@@ -7,5 +7,6 @@ namespace FinanceManager.Data.RepositoryInterfaces
         public User? GetById(int userId);
         public List<User> GetAll();
         public void Add(User user);
+        public List<Wallet> GetWallet(int userId);
     }
 }
