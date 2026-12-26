@@ -15,6 +15,7 @@ namespace FinanceManager.Data.DTO
         public static WalletDto ToDto(this Wallet w) => new(
             w.Title,
             w.TotalMoney,
+            w.TotalIncome,
             w.Categories.Select(c => c.ToDto()).ToList(),
             w.Transactions.Select(t => t.ToDto()).ToList()
         );

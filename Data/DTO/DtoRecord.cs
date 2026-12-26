@@ -21,7 +21,8 @@ namespace FinanceManager.Data.DTO
     public record WalletDto
     (
         string Title, 
-        decimal TotalMoney, 
+        decimal TotalMoney,
+        decimal? TotalIncome, 
         List<CategoryDto> Categories, 
         List<TransactionDto> Transactions
     );
@@ -76,9 +77,11 @@ namespace FinanceManager.Data.DTO
     public record MonthlyReportDto
     (
         int UserId,
-        //decimal TotalIncome,
+        decimal TotalIncome,
         decimal TotalSpent,
-        //decimal NetCashFlow,
+        decimal NetCashFlow,
+        int WarningCount,
+        int exceededCount,
         IReadOnlyList<MonthlyCategoryReportDto> Categories
     );
 
