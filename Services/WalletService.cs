@@ -21,7 +21,7 @@ namespace FinanceManager.Services
             var walletsDto = new List<WalletDto>();
             foreach(var wallet in _wallets.GetAll())
             {
-                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, GetCategories(wallet.Id), GetTransactions(wallet.Id)));
+                walletsDto.Add(new WalletDto(wallet.Title, wallet.TotalMoney, wallet.TotalIncome,GetCategories(wallet.Id), GetTransactions(wallet.Id)));
             }
             return walletsDto;
         }
@@ -31,7 +31,7 @@ namespace FinanceManager.Services
             var wallet = _wallets.GetById(walletId);
             if(wallet == null)
                 return null;
-            return new WalletDto(wallet.Title, wallet.TotalMoney, GetCategories(walletId), GetTransactions(walletId));
+            return new WalletDto(wallet.Title, wallet.TotalMoney, wallet.TotalIncome, GetCategories(walletId), GetTransactions(walletId));
         }
 
         public bool AddWallet(CreateWalletDto newWallet)
@@ -64,6 +64,7 @@ namespace FinanceManager.Services
             if(wallet == null)
                 return false;
             wallet.TotalMoney += amount;
+            wallet.TotalIncome += amount;
             return true;
         }
 

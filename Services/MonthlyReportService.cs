@@ -22,8 +22,12 @@ namespace FinanceManager.Services.ServicesInterfaces
                 return null;
 
             var monthlyCategoryReportDtos  = new List<MonthlyCategoryReportDto>();
-            decimal totalSpent = 0;
 
+            decimal totalSpent = 0;
+            decimal totalIncome = 0;
+
+            int warningCount = 0;
+            int exceededCount = 0;
             foreach(var wallet in wallets)
             {
                 foreach(var category in wallet.Categories)
@@ -41,16 +45,33 @@ namespace FinanceManager.Services.ServicesInterfaces
                     );
 
                     monthlyCategoryReportDtos.Add(monthlyCategoryReport);
+
+                    if(category.CategoryLimitStatus == Models.Category.LimitStatus.Warning)
+                        ++warningCount;
+
+                    if(category.CategoryLimitStatus == Models.Category.LimitStatus.Exceeded)
+                        ++exceededCount;
                 }
 
                 foreach(var transaction in wallet.Transactions)
                 {
                     totalSpent += transaction.Amount;
                 }
-                
-            }
 
-            return new MonthlyReportDto(user.Id, totalSpent, monthlyCategoryReportDtos);
+                totalIncome += wallet.TotalIncome;
+            }
+            decimal netCashFlow = totalIncome - totalSpent;
+
+            return new MonthlyReportDto
+            (
+                user.Id,
+                totalIncome,
+                totalSpent,
+                netCashFlow,
+                warningCount,
+                exceededCount, 
+                monthlyCategoryReportDtos
+            );
             
              
         }
